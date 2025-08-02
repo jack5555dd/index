@@ -1,0 +1,4146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TASIBAL - 构造植物界的轻吻桥梁</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap">
+    <style>
+        /* 基础样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "SimHei", sans-serif;
+        }
+        
+        :root {
+            --primary: #8a6d3b;
+            --secondary: #5d4037;
+            --accent: #c19e6b;
+            --light: #f5f1e6;
+            --dark: #3e2723;
+            --transition: all 0.4s ease;
+        }
+        
+        body {
+            background-color: #f9f7f0;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .containg {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 0px 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px 20px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #777;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+        
+        /* 导航栏样式 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+        
+        header.scrolled {
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .ab {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header-nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-nav ul {
+            display: flex;
+            margin-right: 30px;
+        }
+        
+        .header-nav ul li {
+            margin: 0 15px;
+            position: relative;
+        }
+        
+        .header-nav ul li a {
+            font-weight: 500;
+            font-size: 18px;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+        
+        .header-nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+        
+        .header-nav ul li a:hover:after,
+        .header-nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-actions li {
+            margin-left: 20px;
+            position: relative;
+        }
+        
+        .header-actions .search-box {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            border-radius: 30px;
+            padding: 8px 15px;
+        }
+        
+        .header-actions .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            padding: 5px 10px;
+            width: 0;
+            transition: var(--transition);
+        }
+        
+        .header-actions .search-box input,
+        .header-actions .search-box input:focus {
+            width: 150px;
+        }
+        
+        .logo img {
+            height: 60px;
+            transition: var(--transition);
+        }
+        
+        header.scrolled .logo img {
+            height: 50px;
+        }
+        
+        /* 语言切换按钮 */
+        .lang-switcher {
+            position: relative;
+            margin-left: 15px;
+        }
+        
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            padding: 8px 15px;
+            background: rgba(193, 158, 107, 0.1);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .lang-btn:hover {
+            background: rgba(193, 158, 107, 0.2);
+        }
+        
+        .lang-btn i {
+            margin-right: 5px;
+            color: var(--accent);
+        }
+        
+        .lang-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 10px 0;
+            width: 120px;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+        }
+        
+        .lang-switcher:hover .lang-options {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .lang-option {
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .lang-option:hover {
+            background: #f9f7f0;
+        }
+        
+        .lang-option.active {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .lang-option img {
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        /* 走马灯样式 */
+        .carousel {
+            position: relative;
+            height: 100vh;
+            margin-top: 90px;
+            overflow: hidden;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        .carousel-slide:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 140px;
+            color: white;
+        }
+        
+        .slide-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .slide-content span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            z-index: 10;
+        }
+        
+        .carousel-indicators .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            margin: 0 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .carousel-indicators .indicator.active {
+            background: white;
+            transform: scale(1.3);
+        }
+        
+        /* 产品展示区域 */
+        .products {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: var(--dark);
+            border: none;
+            border-radius: 0;
+            margin: 0 15px 10px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: relative;
+            font-weight: 500;
+            font-size: 1rem;
+            overflow: hidden;
+        }
+        
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 49%, rgba(0,0,0,0.1) 51%);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .filter-btn::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.4s ease;
+            z-index: 5;
+        }
+        
+        .filter-btn .diagonal-line {
+            position: absolute;
+            left: 2px;
+            bottom: -1px;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transform: rotate(-115deg);
+            transform-origin: left bottom;
+            transition: width 0.4s ease 0.1s;
+            max-width: 1.5em;
+            z-index: 10;
+        }
+        
+        .filter-btn.active,
+        .filter-btn:hover {
+            color: var(--primary);
+        }
+        
+        .filter-btn.active::before,
+        .filter-btn:hover::before {
+            opacity: 1;
+        }
+        
+        .filter-btn.active::after,
+        .filter-btn:hover::after {
+            width: 100%;
+        }
+        
+        .filter-btn.active .diagonal-line,
+        .filter-btn:hover .diagonal-line {
+            width: 1.5em;
+        }
+        
+        .shou_products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(267px, 1fr));
+            gap: 50px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(267px, 1fr));
+            gap: 50px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(50px);
+            position: relative;
+        }
+        
+        .product-card.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-category {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+         /* 新增的交替布局样式 */
+        .section-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* 奇数部分：文字在左，图片在右 */
+        .section-container:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        /* 偶数部分：图片在左，文字在右 */
+        .section-container:nth-child(even) {
+            /* flex-direction: row-reverse; */
+            background-color: rgba(245, 241, 230, 0.5);
+        }
+
+        .section-content {
+            flex: 0 0 50%;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        /* 奇数部分文字靠右 */
+        .section-container:nth-child(odd) .section-content {
+            padding-right: 60px;
+            text-align: right;
+        }
+
+        /* 偶数部分文字靠左 */
+        .section-container:nth-child(even) .section-content {
+            padding-left: 60px;
+            text-align: left;
+        }
+
+        .section-image {
+            flex: 0 0 50%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .section-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .section-image img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .section-content h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            position: relative;
+            line-height: 1.3;
+        }
+
+        /* 奇数部分标题装饰线在右侧 */
+        .section-container:nth-child(odd) .section-content h2::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        /* 偶数部分标题装饰线在左侧 */
+        .section-container:nth-child(even) .section-content h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .section-content p {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        /* 奇数部分段落装饰 */
+        .section-container:nth-child(odd) .section-content p::before {
+            content: "•";
+            color: var(--accent);
+            margin-right: 10px;
+        }
+
+        /* 偶数部分段落装饰 */
+        .section-container:nth-child(even) .section-content p::before {
+            content: "•";
+            color: var(--accent);
+            margin-left: 10px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .section-container {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+            
+            .section-container:nth-child(odd),
+            .section-container:nth-child(even) {
+                flex-direction: column;
+            }
+            
+            .section-content, .section-image {
+                flex: 0 0 100%;
+                padding: 20px;
+            }
+            
+            .section-container:nth-child(odd) .section-content,
+            .section-container:nth-child(even) .section-content {
+                text-align: center;
+                padding: 20px !important;
+            }
+            
+            .section-content h2::after {
+                left: 50% !important;
+                transform: translateX(-50%);
+            }
+            
+            .section-content p::before {
+                display: none;
+            }
+        }
+        
+        /* 产品理念区域 */
+        .philosophy {
+            padding: 100px 0;
+            background: url('./img/澳洲羊毛介绍.jpeg') center/cover fixed;
+            position: relative;
+            color: white;
+            text-align: center;
+        }
+        
+        .philosophy:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(61, 39, 35, 0.85);
+        }
+        
+        .philosophy-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .philosophy-content h1 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        
+        .philosophy-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        
+        /* 材料介绍区域 */
+        .materials {
+            padding: 100px 0;
+            background: #f9f7f0;
+        }
+        
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(1000px, 1fr));
+            gap: 40px;
+        }
+        
+        .material-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .material-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .material-image {
+            height: 700px;
+            overflow: hidden;
+        }
+        
+        .material-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .material-card:hover .material-image img {
+            transform: scale(1.05);
+        }
+        
+        .material-info {
+            padding: 30px;
+        }
+        
+        .material-info h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .material-info p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        .material-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .material-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        /* 社会责任区域 */
+        .csr-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 20px;
+        }
+
+        /* 左上角盒子 - 文本 */
+        .csr-text-box {
+            padding: 30px
+        }
+
+        .csr-text-box h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-size: 2.5rem;
+        }
+
+        .csr-text-box p {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* 右上角盒子 - 图片*/
+        .csr-image-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .csr-image-box img {
+            max-width: 100%;
+            height: auto;
+            box-shadow: 0 0 20px 10px rgba(0,0,0,0.08);
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .actions-box {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .actions-box h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            height: 15%;
+        }
+
+        .actions-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 40%;
+            margin-bottom: 20px;
+        }
+
+        .action-item {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .action-item h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .action-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .fair-trade {
+            text-align: center;
+            padding: 15px;
+            height: 30%;
+            border-top: 1px solid #eee;
+        }
+
+        .fair-trade h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* 右下角盒子 - 图片*/
+        .csr-image-box-small {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+        }
+
+        .csr-image-box-small img {
+            max-width: 90%;
+            height: auto;
+            box-shadow: 0 0 20px 10px rgba(0,0,0,0.08);
+            object-fit: cover;
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        @media (max-width: 768px) {
+            .csr-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 创始人寄语页面样式 */
+        .founder-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .founder-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f5f1e6 0%, #ffffff 100%);
+        }
+
+        .founder-main-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .founder-sub-title {
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: 500;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .founder-content {
+            display: flex;
+            padding: 0;
+        }
+
+        .founder-image-container {
+            flex: 0 0 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fafafa;
+        }
+
+        .founder-image {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+            aspect-ratio: 1/1;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .founder-signature {
+            font-size: 14px;
+            color: var(--secondary);
+            text-align: center;
+            margin-top: 24px;
+            padding: 8px 16px;
+            background: white;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            font-weight: 500;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .founder-text {
+            flex: 0 0 50%;
+            padding: 40px;
+        }
+
+        .text-box {
+            background: white;
+            padding: 30px;
+            height: 100%;
+            border: 1px solid #e0e0e0;
+            border-radius: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .text-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 30px;
+            border-top: 2px solid var(--accent);
+            border-left: 2px solid var(--accent);
+        }
+
+        .text-box::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 30px;
+            height: 30px;
+            border-bottom: 2px solid var(--accent);
+            border-right: 2px solid var(--accent);
+        }
+
+        .text-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            color: #555;
+            position: relative;
+            padding-left: 20px;
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .text-box p::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+
+        .text-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .founder-content {
+                flex-direction: column;
+            }
+            
+            .founder-image-container,
+            .founder-text {
+                flex: 0 0 100%;
+                padding: 30px;
+            }
+            
+            .founder-image {
+                max-width: 280px;
+            }
+            
+            .text-box {
+                margin-top: 20px;
+            }
+        }
+
+        /* 联系我们区域 */
+        .contact {
+            padding: 100px 0;
+            background: url('https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') center/cover fixed;
+            position: relative;
+            color: white;
+        }
+        
+        .contact:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(61, 39, 35, 0.9);
+        }
+        
+        .contact-container {
+            position: relative;
+            z-index: 2;
+            max-width: 1500px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+      
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        .contact-details {
+            margin-bottom: 40px;
+        }
+        
+        .contact-item {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .contact-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--accent);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(193, 158, 107, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* 页脚区域 */
+
+        .content-wrapper {
+            display: flex;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .text-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+
+        .text-content h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .text-content p {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .image-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .image-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .bottom-text {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .bottom-text p {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .staday{
+            padding-top: 40px;
+        }
+
+
+
+        footer {
+            background: var(--dark);
+            color: #ddd;
+            padding: 50px 0 30px;
+        }
+        
+        .footer-content {
+            padding-left: 120px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        .footer-newsletter p {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+        
+        .newsletter-btn {
+            width: 50px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        /* 外层容器 */
+        .qr-container {
+            padding: 20px 20px 20px 0px;
+            position: relative;
+            display: inline-block;
+            padding-right: 180px; /* 为二维码预留空间 */
+            margin: 1px;
+        }
+
+        /* 商务合作标题样式 */
+        .toop {
+            cursor: pointer;
+            margin: 0;
+            display: inline-block;
+            padding: 2px 2px 2px 2px;
+            border: 2px solid #8a6d3b;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: normal;
+            transition: all 0.3s ease;
+            vertical-align: top; /* 确保标题顶部对齐 */
+        }
+
+        /* 二维码样式 */
+        .tooop {
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: 0;
+            top: 0; /* 改为顶部对齐 */
+            transform: translateX(20px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border: 2px solid #8a6d3b;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: white;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        /* 鼠标悬停时显示二维码 */
+        .qr-container:hover .tooop {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .newsletter-btn:hover {
+            background: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #999;
+        }
+        
+        /* 页面内容区域 */
+        .page-content {
+            padding: 100px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .slide-content h1 {
+                font-size: 3rem;
+            }
+            
+            .header-nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slide-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .products-header {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-buttons {
+                margin-top: 20px;
+            }
+            
+            .hero-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .lang-switcher {
+                margin-left: 5px;
+            }
+            
+            .lang-btn span {
+                display: inline;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .slide-content h1 {
+                font-size: 2rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.1rem;
+            }
+            
+            .carousel {
+                height: 80vh;
+            }
+        }
+
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+            background: rgba(255,255,255,0.7);
+            border: none;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            cursor: pointer;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+        .carousel-arrow:hover {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+        }
+        .carousel-arrow-left {
+            left: 32px;
+        }
+        .carousel-arrow-right {
+            right: 32px;
+        }
+        @media (max-width: 768px) {
+            .carousel-arrow {
+                width: 40px;
+                height: 40px;
+                font-size: 1.3rem;
+                left: 8px;
+                right: 8px;
+            }
+            .carousel-arrow-left { left: 8px; }
+            .carousel-arrow-right { right: 8px; }
+        }
+        .carpet-color-picker .color-dot.active {
+            border-color: #8a6d3b !important;
+            box-shadow: 0 0 0 2px #c19e6b;
+        }
+        #product-detail-modal {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header id="header">
+        <div class="containg ab">
+            <div class="logo">
+                <a href="#home">
+                    <img src="./img/logologo.png" alt="tasibal">
+                </a>
+            </div>
+            
+            <nav class="header-nav">
+                <ul>
+                    <li><a class="a active" href="#home" data-i18n="nav-home">首页</a></li>
+                    <li><a class="a" href="#series" data-i18n="nav-series">系列</a></li>
+                    <li><a class="a" href="#philosophy" data-i18n="nav-philosophy">理念</a></li>
+                    <li><a class="a" href="#materials" data-i18n="nav-materials">介绍</a></li>
+                    <li><a class="a" href="#stores" data-i18n="nav-stores">店铺</a></li>
+                    <li><a class="a" href="#responsibility" data-i18n="nav-responsibility">社会责任</a></li>
+                    <li><a class="a" href="#contact" data-i18n="nav-contact">联系我们</a></li>
+                </ul>
+            </nav>
+            
+            <ul class="header-actions">
+                <!-- 语言切换按钮 -->
+                <li class="lang-switcher">
+                    <div class="lang-btn">
+                        <i class="fas fa-globe"></i>
+                        <span class="current-lang">中文</span>
+                    </div>
+                    <div class="lang-options">
+                        <div class="lang-option active" data-lang="zh">
+                            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/cn.svg" alt="中文">
+                            <span data-i18n="lang-zh">中文</span>
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <img src="https://cdn.jsdelivr.net/gh/lipis/flag-icons/flags/4x3/gb.svg" alt="English">
+                            <span data-i18n="lang-en">English</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- 首页 -->
+    <section id="home" class="page-section">
+        <!-- 走马灯区域 -->
+        <div class="carousel">
+            <!-- 左侧切换按钮 -->
+            <button class="carousel-arrow carousel-arrow-left" aria-label="上一张">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+<!-- 保持原有轮播图结构不变，只修改链接部分 -->
+<div class="carousel-slide active" style="background-image: url('./img/主图1.jpg');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-1">倾听自然的<span>静谧语言</span></h1>
+        <p data-i18n="carousel-desc-1">甄选剑麻，内敛奢华，建立与大自然沟通的语言/来自植物的轻吻</p>
+        <a href="#series" class="btn" data-i18n="explore-series">探索系列</a>
+    </div>
+</div>
+<div class="carousel-slide" style="background-image: url('./img/主图6.JPG');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-2">来自植物的亲吻，聆听<span>植物的呼吸</span></h1>
+        <p data-i18n="carousel-desc-2">感受自然的触感，体验植物纤维带来的舒适与温暖</p>
+        <a href="#materials" class="btn" data-i18n="learn-materials">了解材料</a>
+    </div>
+</div>
+<div class="carousel-slide" style="background-image: url('./img/主图2.jpg');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-3">自然与艺术<span>的完美融合</span></h1>
+        <p data-i18n="carousel-desc-3">每一块地毯都是大自然的馈赠，精心编织的艺术品</p>
+        <a href="#philosophy" class="btn" data-i18n="learn-philosophy">了解理念</a>
+    </div>
+</div>
+<div class="carousel-slide active" style="background-image: url('./img/主图3.jpg');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-4">天然植物纤维<span>无醛无胶</span></h1>
+        <p data-i18n="carousel-desc-4">来自坦桑尼亚的阳光馈赠，纤维书写对话</p>
+        <a href="#home" class="btn" data-i18n="explore-series2" id="about-us-link">认识我们</a>
+    </div>
+</div>
+<div class="carousel-slide" style="background-image: url('./img/主图4.jpg');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-5">大自然就在我们<span>的身边</span></h1>
+        <p data-i18n="carousel-desc-5">感恩自然，与自然携手，制造美好家园</p>
+        <a href="#responsibility" class="btn" data-i18n="learn-materials2">我们的责任</a>
+    </div>
+</div>
+<div class="carousel-slide" style="background-image: url('./img/主图5.jpg');">
+    <div class="slide-content">
+        <h1 data-i18n="carousel-title-6">远跨千公里<span>的结晶</span></h1>
+        <p data-i18n="carousel-desc-6">一针一线，向历史长河一样顺应万息</p>
+        <a href="#stores" class="btn" data-i18n="learn-philosophy2">订购产品</a>
+    </div>
+</div>
+       
+            <div class="carousel-indicators">
+                <div class="indicator active" data-slide="0"></div>
+                <div class="indicator" data-slide="1"></div>
+                <div class="indicator" data-slide="2"></div>
+                <div class="indicator" data-slide="3"></div>
+                <div class="indicator" data-slide="4"></div>
+                <div class="indicator" data-slide="5"></div>
+            </div>
+            <!-- 右侧切换按钮 -->
+            <button class="carousel-arrow carousel-arrow-right" aria-label="下一张">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div>
+                <span>&lt;</span><span>&gt;</span>
+            </div>
+        </div>
+
+        <!-- 产品系列 -->
+        <section class="products" id="product-series-grid">
+            <div class="container">
+                <div class="section-title">
+                    <h2 data-i18n="products-title">产品系列</h2>
+                    <p data-i18n="products-subtitle">探索我们与自然沟通的桥梁艺术品</p>
+                </div>
+                <div class="shou_products-grid">
+                    <div class="product-card animated" style="display: block !important;">
+                        <div class="product-image">
+                            <img src="./img/剑麻介绍.jpeg" alt="剑麻系列">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-i18n="product-category-1">剑麻系列</div>
+                            <h3 class="product-title" data-i18n="product-title-1">剑麻小螺纹</h3>
+                            <div class="product-price">¥ 150</div>
+                        </div>
+                    </div>
+                    <div class="product-card animated">
+                        <div class="product-image">
+                            <img src="./img/澳洲羊毛介绍.jpeg" alt="羊毛系列">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-i18n="product-category-2">剑麻抗污系列</div>
+                            <h3 class="product-title" data-i18n="product-title-2">剑麻-抗污小螺纹</h3>
+                            <div class="product-price">¥ 150</div>
+                        </div>
+                    </div>
+                    <div class="product-card animated">
+                        <div class="product-image">
+                            <img src="./img/工厂编制.JPG" alt="黄麻系列">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-i18n="product-category-3">黄麻系列</div>
+                            <h3 class="product-title" data-i18n="product-title-3">螺纹编织黄麻</h3>
+                            <div class="product-price">¥ 289</div>
+                        </div>
+                    </div>
+                    <div class="product-card animated">
+                        <div class="product-image">
+                            <img src="./img/抗污介绍.JPG" alt="抗污系列">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-category" data-i18n="product-category-4">抗污系列</div>
+                            <h3 class="product-title" data-i18n="product-title-4">羊毛大螺纹螺纹</h3>
+                            <div class="product-price">¥ 198</div>
+                        </div>
+                    </div>
+                </div>
+    <!--产品大概介绍-->
+    <!-- 第一部分 - 左文右图 -->
+    <div class="section-container">
+        <div class="section-content">
+            <h2 data-i18n="section-title-1">精研细磨铸造品质</h2>
+            <div>
+                <p data-i18n="section-desc-1-1">品质，是永不妥协的追求，品质保障经得起市场考验，以时间沉淀品质，用匠心铸就传奇。</p>
+                <p data-i18n="section-desc-1-2">产区原料直供基地，从田间到车间，无缝衔接原料新鲜采摘，即可投入高速生产线，确保纤维品质纯粹新鲜</p>
+                <p data-i18n="section-desc-1-3">从原料的严苛筛选，到工艺的反复推敲，历经数百道工序的精研细磨，只为让品质经得起时光的考验，精研细磨，不仅是一种工艺，更是一种态度</p>
+            </div>
+        </div>
+        <div class="section-image">
+            <img src="./img/工厂编制.JPG" alt="精研细磨铸造品质">
+        </div>
+    </div>
+
+    <!-- 第二部分 - 左图右文 -->
+    <div class="section-container">
+        <div class="section-image">
+            <img src="./img/工厂编织3.jpg" alt="严选用料 无醛无胶">
+        </div>
+        <div class="section-content">
+            <h2 data-i18n="section-title-2">严选用料 无醛无胶</h2>
+            <div>
+                <p data-i18n="section-desc-2-1">顶级品质，源于天然，采用坦桑尼亚UG级剑麻-来自"剑麻王国"的宾客。</p>
+                <p data-i18n="section-desc-2-2">卓越特性，无可替代，纤维天然粗韧，抗拉强度远超普通麻类，耐磨损、抗撕裂，尤其适合高负荷使用场景。</p>
+                <p data-i18n="section-desc-2-3">得天独厚的地理条件，当地农民丰富的种植经验和成熟的技术，能有效提高剑麻的产量与质量，提供稳定的高品质的原材料。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第三部分 - 左文右图 -->
+    <div class="section-container">
+        <div class="section-content">
+            <h2 data-i18n="section-title-3">天然乳胶 睡眠珍宝</h2>
+            <div>
+                <p data-i18n="section-desc-3-1">我们甄选的天然乳胶，源自东南亚优质橡胶林，每一滴乳胶汁液都凝聚着热带雨林的精华，经过匠人的精心炼制而成。</p>
+                <p data-i18n="section-desc-3-2">由天然乳胶发泡工艺制成，具有耐磨损，耐高温，透气，防滑防摔功能，属于有机物健康环保可降解材料，寿命长，不掉渣，好打理。</p>
+                <p data-i18n="section-desc-3-3">真正的优质睡眠应该如同回归母体般安心。是连接人与自然的美好媒介——让您在都市生活中，依然能感受到热带雨林的呼吸韵律。</p>
+            </div>
+        </div>
+        <div class="section-image">
+            <img src="./img/乳胶介绍.jpeg" alt="天然乳胶 睡眠珍宝">
+        </div>
+    </div>
+
+    <!-- 第四部分 - 左图右文 -->
+    <div class="section-container">
+        <div class="section-image">
+            <img src="./img/抗污介绍.JPG" alt="纤维科技抗污技术">
+        </div>
+        <div class="section-content">
+            <h2 data-i18n="section-title-4">纤维科技抗污技术</h2>
+            <div>
+                <p data-i18n="section-desc-4-1">我们突破传统材质局限，采用仿生荷叶抗污纤维技术，在纱线分子层面构建智能防护盾。通过三维立体编织工艺与特种疏水疏油涂层的完美结合。</p>
+                <p data-i18n="section-desc-4-2">表面疏水层主动排斥液体渗透，筑起天然屏障，内嵌抗菌粒子有效抑制微生物滋生，智能分解层可催化降解有机污渍。</p>
+                <p data-i18n="section-desc-4-3">这不仅是面料的升级，更是生活方式的革新——从此告别频繁清洗，纵享从容洁净时光。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第五部分 - 左文右图 -->
+    <div class="section-container">
+        <div class="section-content">
+            <h2 data-i18n="section-title-5">匠心工艺 民纺臻品</h2>
+            <div>
+                <p data-i18n="section-desc-5-1">纯手工编织，用耐心成毯，匠心精神渗透纺织，每一根丝线都承载着匠人的呼吸与温度，每一次穿引都是对完美的执着追寻。</p>
+                <p data-i18n="section-desc-5-2">指尖上的艺术，针针用心，慢工细活，以一针一线就手工琦梦，传统编结技法与现代美学交融，造就可传世的纺织艺术。</p>
+                <p data-i18n="section-desc-5-3">我们相信，真正的奢华不在于速度，而在于一针一线里注入的生命力——那是机器永远无法复制的温度与灵魂。谨以此匠心臻品，致敬每一个懂得等待的美好人生。</p>
+            </div>
+        </div>
+        <div class="section-image">
+            <img src="./img/工厂编织2.JPG" alt="匠心工艺 民纺臻品">
+        </div>
+    </div>
+        </section>
+
+        <!-- 产品理念 -->
+        <section class="philosophy">
+            <div class="container">
+                <div class="philosophy-content">
+                    <h1 data-i18n="philosophy-title">TASIBEL</h1>
+                    <p data-i18n="philosophy-subtitle">产品理念</p>
+                    <p data-i18n="philosophy-desc">相拥并聆听植物的气息,让自然走进生活，让地毯融入我们的身边,我们致力于打造性能、实用与美观共存的剑麻地毯,采用天然产物不添加任何化学物质的产品。给每一位产品使用者都带来美好的体验感。</p>
+                    <a href="#contact" class="btn" data-i18n="our-story">了解我们的故事</a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- 系列页面 -->
+    <section id="series" class="page-section" style="display: none; padding-top: 120px;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="series-title">地毯系列</h2>
+                <p data-i18n="series-subtitle">探索我们精心设计的各种地毯系列</p>
+            </div>
+            
+            <div class="products-header">
+                <div class="filter-buttons">
+                    <button class="filter-btn" data-i18n="filter-sisal">
+                        剑麻系列
+                        <span class="diagonal-line"></span>
+                    </button>
+                    <button class="filter-btn" data-i18n="filter-wool">
+                        剑麻抗污系列
+                        <span class="diagonal-line"></span>
+                    </button>
+                    <button class="filter-btn" data-i18n="filter-jute">
+                        黄麻系列
+                        <span class="diagonal-line"></span>
+                    </button>
+                    <button class="filter-btn" data-i18n="filter-stain">
+                        羊毛系列
+                        <span class="diagonal-line"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card animated" data-category="sisal">
+                    <div class="product-image">
+                        <img src="./img/主图6.JPG" alt="圆觉系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-1">圆觉系列</div>
+                        <h3 class="product-title" data-i18n="series-title-1">剑麻小螺纹</h3>
+                        <div class="product-price">¥ 150</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="sisal">
+                    <div class="product-image">
+                        <img src="./img/主图5.jpg" alt="圆觉加厚系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-2">圆觉加厚系列</div>
+                        <h3 class="product-title" data-i18n="series-title-2">剑麻大螺纹</h3>
+                        <div class="product-price">¥ 198</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="sisal">
+                    <div class="product-image">
+                        <img src="./img/主图4.jpg" alt="丹鸟系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-3">丹鸟系列</div>
+                        <h3 class="product-title" data-i18n="series-title-3">剑麻鱼骨纹</h3>
+                        <div class="product-price">¥ 150</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="sisal">
+                    <div class="product-image">
+                        <img src="./img/主图5.jpg" alt="山君系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-4">山君系列</div>
+                        <h3 class="product-title" data-i18n="series-title-4">剑麻虎眼纹</h3>
+                        <div class="product-price">¥ 268</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="sisal">
+                    <div class="product-image">
+                        <img src="./img/深驼色.jpg" alt="风栖系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-5">风栖系列</div>
+                        <h3 class="product-title" data-i18n="series-title-5">剑麻大斜纹</h3>
+                        <div class="product-price">¥ 278</div>
+                    </div>
+                </div>
+                <!--剑麻抗污系列-->
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-6">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-6">剑麻-抗污小螺纹</h3>
+                        <div class="product-price">¥ 248</div>
+                    </div>
+                </div>
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-7">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-7">剑麻-抗污小斜纹</h3>
+                        <div class="product-price">¥ 298</div>
+                    </div>
+                </div>
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-8">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-8">剑麻-抗污鱼骨纹</h3>
+                        <div class="product-price">¥ 268</div>
+                    </div>
+                </div>
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-9">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-9">剑麻-抗污井字纹</h3>
+                        <div class="product-price">¥ 398</div>
+                    </div>
+                </div>
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-10">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-10">剑麻-抗污虎眼纹</h3>
+                        <div class="product-price">¥ 358</div>
+                    </div>
+                </div>
+                <div class="product-card animated" data-category="wool">
+                    <div class="product-image">
+                        <img src="./img/首页.JPG" alt="剑麻抗污系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-11">剑麻抗污系列</div>
+                        <h3 class="product-title" data-i18n="series-title-11">剑麻-抗污大斜纹</h3>
+                        <div class="product-price">¥ 368</div>
+                    </div>
+                </div>                
+                <!--机织黄麻-->
+                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="机织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-12">机织黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-12">黄麻小螺纹</h3>
+                        <div class="product-price">¥ 150</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="机织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-13">机织黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-13">黄麻鱼骨纹</h3>
+                        <div class="product-price">¥ 150</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="机织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-14">机织黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-14">黄麻虎眼纹</h3>
+                        <div class="product-price">¥ 160</div>
+                    </div>  
+                </div>
+                                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="编织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-15">手工黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-15">螺纹编织黄麻</h3>
+                        <div class="product-price">¥ 288</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="编织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-16">手工黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-16">拼接黄麻</h3>
+                        <div class="product-price">¥ 288</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="jute">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="编织黄麻系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-17">手工黄麻系列</div>
+                        <h3 class="product-title" data-i18n="series-title-17">提花黄麻</h3>
+                        <div class="product-price">¥ 288</div>
+                    </div>  
+                </div>
+                <!--新西兰羊毛+剑麻大螺纹系列-->
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="新西兰羊毛+剑麻大螺纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-18">新西兰羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-18">剑麻-羊毛大螺纹/燕麦白</h3>
+                        <div class="product-price">¥ 289</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="新西兰羊毛+剑麻大螺纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-19">新西兰羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-19">剑麻-羊毛大螺纹/沙漠灰</h3>
+                        <div class="product-price">¥ 289</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/主图2.jpg" alt="新西兰羊毛+剑麻大螺纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-20">新西兰羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-20">剑麻-羊毛大螺纹/大象灰</h3>
+                        <div class="product-price">¥ 289</div>
+                    </div>  
+                </div>
+                <!--澳洲羊毛+剑麻虎眼纹系列-->
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/抗污介绍.JPG" alt="澳洲羊毛+剑麻虎眼纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-21">澳洲羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-21">剑麻-虎眼纹/皓月</h3>
+                        <div class="product-price">¥ 458</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/抗污介绍.JPG" alt="澳洲羊毛+剑麻虎眼纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-22">澳洲羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-22">剑麻-虎眼纹/甘石</h3>
+                        <div class="product-price">¥ 458</div>
+                    </div>  
+                </div>
+                <div class="product-card animated" data-category="stain">
+                    <div class="product-image">
+                        <img src="./img/抗污介绍.JPG" alt="澳洲羊毛+剑麻虎眼纹系列">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category" data-i18n="series-category-23">澳洲羊毛系列</div>
+                        <h3 class="product-title" data-i18n="series-title-23">剑麻-虎眼纹/迷楼</h3>
+                        <div class="product-price">¥ 458</div>
+                    </div>  
+                </div>
+            </div>
+        </div>
+        <div id="product-detail-modal" style="display:none;"></div>
+    </section>
+
+    <!-- 理念页面 -->
+    <section id="philosophy" class="page-section" style="display: none; padding-top: 120px;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="brand-philosophy-title">品牌理念</h2>
+                <p data-i18n="brand-philosophy-subtitle">感受自然与艺术的完美融合</p>
+            </div>
+            
+            <div class="philosophy-content">
+                <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+                    <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 40px;" data-i18n="brand-philosophy-desc">
+                        TASIBEL源于对自然的敬畏和对艺术的追求。我们相信每一块地毯都应该是一个故事，讲述着大自然的馈赠和人类的匠心。我们的理念是"让自然走进生活"，通过地毯这一载体，将大自然的宁静、温暖和美丽带入您的家居空间。
+                    </p>
+                    
+                    <div class="philosophy-image" style="margin: 50px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                        <img src="./img/首页.JPG" alt="品牌理念" style="width: 100%; display: block;">
+                    </div>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; margin: 60px 0;">
+                        <div style="flex: 1; min-width: 250px; background: #f9f7f0; padding: 30px; border-radius: 10px; text-align: center;">
+                            <i class="fas fa-leaf" style="font-size: 3rem; color: var(--accent); margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--secondary); margin-bottom: 15px;" data-i18n="philosophy-item-1">自然为本</h3>
+                            <p data-i18n="philosophy-item-desc-1">精选纯天然材料，尊重自然循环，坚持可持续发展理念，我们不做自然的索取者，而愿成为自然的对话者，与自然和谐共鸣。</p>
+                        </div>
+                        <div style="flex: 1; min-width: 250px; background: #f9f7f0; padding: 30px; border-radius: 10px; text-align: center;">
+                            <i class="fas fa-hands" style="font-size: 3rem; color: var(--accent); margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--secondary); margin-bottom: 15px;" data-i18n="philosophy-item-2">匠心工艺</h3>
+                            <p data-i18n="philosophy-item-desc-2">传承传统乡间民纺手工艺，每件作品都凝聚工匠的心血与智慧，因为懂得，器物亦有生命；唯有匠心，能让物质拥有灵魂。</p>
+                        </div>
+                        <div style="flex: 1; min-width: 250px; background: #f9f7f0; padding: 30px; border-radius: 10px; text-align: center;">
+                            <i class="fas fa-palette" style="font-size: 3rem; color: var(--accent); margin-bottom: 20px;"></i>
+                            <h3 style="color: var(--secondary); margin-bottom: 15px;" data-i18n="philosophy-item-3">艺术表达</h3>
+                            <p data-i18n="philosophy-item-desc-3">将自然之美转化为艺术语言，创造独特的地毯艺术，当阳光穿过编织缝隙在地面投下斑驳光影时，当赤脚感受到精心计算的凹凸纹理的触感，您将触摸到非洲大陆的心跳。</p>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--light); padding: 40px; border-radius: 10px; margin-top: 50px;">
+                        <blockquote style="font-style: italic; font-size: 1.2rem; color: var(--dark); border-left: 4px solid var(--accent); padding-left: 20px; margin-bottom: 20px;" data-i18n="quote-text">
+                            "地毯不仅是脚下的温暖，更是连接人与自然的桥梁。每一根纤维都承载着大地的气息，每一次编织都是与自然的对话。"
+                        </blockquote>
+                        <p style="text-align: right; font-weight: 500;" data-i18n="quote-author">—— TASIBEL创始人   吴静</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 材料介绍页面 -->
+    <section id="materials" class="page-section" style="display: none; padding-top: 120px;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="materials-title">材料介绍</h2>
+                <p data-i18n="materials-subtitle">精选纯天然材料，感受自然质感</p>
+            </div>
+            
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-image">
+                        <img src="./img/剑麻介绍.jpeg" alt="剑麻">
+                    </div>
+                    <div class="material-info">
+                        <h3 data-i18n="material-title-1">剑麻</h3>
+                        <p data-i18n="material-desc-1">剑麻是一种天然硬质纤维，原产于墨西哥，现在广泛种植于热带地区。剑麻地毯在空间内放置具有多重优势，不仅美观耐用，还能调节室内环境、提升居住者的生活质量。同时，其环保与可持续的特性也符合现代人对于绿色生活的追求。</p>
+                        <ul class="material-features">
+                            <li data-i18n="material-feature-1-1">100%天然植物纤维。由天然剑麻纤维制成，不含任何化学添加剂，是100%绿色环保的家居用品。其剑麻作为可再生资源，种植和采集过程也有助于保护生态环境，推动可持续发展。</li>
+                            <li data-i18n="material-feature-1-2">优异的耐磨性和耐久性。剑麻纤维具有优异的耐磨性和耐久性，其结构紧密，质地坚韧，不易掉毛，可以承受日常高强度踩踏和磨损，使用寿命为4-5年</li>
+                            <li data-i18n="material-feature-1-4">环保可降解。剑麻为环保可降解，采用可再生、可循环利用的环保材料，产品经权威机构SGS检测，经GB18401的检测，环保无污染无甲醛，确保室内空气的清新和健康，为人们提供一个安全、舒适的居住环境。</li>
+                            <li data-i18n="material-feature-1-5">优越的恒温保湿。地毯具有一定的保温性能，其含有一定的水分，能够随着外部环境的变化吸收或释放水分，帮助保持室内温度的稳定，减少能源消耗。</li>
+                            <li data-i18n="material-feature-1-3">独特的纹理结构。纤维长而笔直，表面偶有自然凸起或细微分叉，增添原始质朴感，编织后形成清晰的纵向或网格状纹路等，纹理凹凸明显，光脚行走可能觉得扎脚（建议搭配软垫或袜子使用）</li>
+                        </ul>
+                    </div>  
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-image">
+                        <img src="./img/澳洲羊毛介绍.jpeg" alt="羊毛">
+                    </div>
+                    <div class="material-info">
+                        <h3 data-i18n="material-title-2">澳洲羊毛</h3>
+                        <p data-i18n="material-desc-2">我们精选澳洲新西兰优质羊毛，源自世界顶级牧场，澳洲羊毛以其卓越品质闻名全球。其纤维长而柔软，具有优异的保暖性和回弹性，其纯净、柔软和耐用性无可厚非。每一根纤维都是凝聚阳光与草原的精华。</p>
+                        <ul class="material-features">
+                            <li data-i18n="material-feature-2-1">天然保暖，冬暖夏凉。每一簇纤维都是阳光与草场的结晶，每根羊毛纤维含数百万个吸湿微孔，自动调节湿度平衡，天然卷曲结构形成保温空气层，热阻值比化纤高3倍。</li>
+                            <li data-i18n="material-feature-2-2">优异的吸湿排湿性能。每根羊毛纤维表面分布着数千个鳞片层，形成天然的吸湿通道，根据实时情况，羊毛会吸收或释放湿气，可以恒定室内温度，其内部角蛋白分子能吸收自重30%的水分而不觉潮湿，纤维中空结构创造"毛细现象"，实现快速吸湿-扩散-蒸发循环</li>
+                            <li data-i18n="material-feature-2-3">天然阻燃，安全可靠。羊毛的天然高氮含量（约16%）使其着火点高达600℃，遇火时纤维碳化形成绝缘碳，阻隔氧气接触，极限氧指数（LOI）达25%，远超国际阻燃标准，燃烧时所释放的毒气烟气相对于其他纤维会更少</li>
+                            <li data-i18n="material-feature-2-4">抗污易清洁。羊毛因其特殊分子结构，立体毛丛结构使灰尘会悬浮于纤维表层， 静电吸附力也仅为化纤的1/3，减少灰尘附着，其纤维PH值呈弱酸性，抑制细菌滋生（抗菌率＞99%）</li>
+                            <li data-i18n="material-feature-2-5">柔软舒适，触感极佳。羊毛纤维具有7层立体纤维结构，缓冲性能比普通地毯高60%，因其动态回弹技术，受压后0.3秒恢复原状，还具有天然的弹簧状结构（折合20000次而不会断裂）</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-image">
+                        <img src="./img/黄麻介绍.jpeg" alt="黄麻">
+                    </div>
+                    <div class="material-info">
+                        <h3 data-i18n="material-title-3">黄麻</h3>
+                        <p data-i18n="material-desc-3">黄麻是一种生长迅速的天然植物纤维，作为杂草界的“金色纤维”，其具有优异的强度和耐用性。黄麻纤维环保可降解，以其独特的自然属性成就绿色生活。用最朴素的自然纤维，编织最高级的可持续生活。</p>
+                        <ul class="material-features">
+                            <li data-i18n="material-feature-3-1">高强度，耐用性好。黄麻纤维比剑麻更细软，但韧性极强，反复踩压不易断裂，抗拉强度高，编织后结构紧密，长期使用不易变形，适合高人流量区域，黄麻纤维吸湿性强，能减少静电积聚，灰尘附着较少，维护也更方便。</li>
+                            <li data-i18n="material-feature-3-2">天然抗菌防霉，天然黄麻纤维含有木质素（Lignin）和果胶（Pectin），能破坏微生物的细胞壁，减少细菌繁殖，因其纤维表面较光滑，也不易附着污垢和细菌（相比棉麻更卫生）。</li>
+                            <li data-i18n="material-feature-3-3">吸湿透气，调节湿度。黄麻纤维因其天然的多孔结构和吸湿特性，被誉为“会呼吸的纤维”，黄麻的吸湿性很强（回潮率约12%），能快速吸收环境湿气，避免潮湿积存（但干燥较慢，需保持通风），天然多孔结构促进空气流通，也抑制着厌氧霉菌生长</li>
+                            <li data-i18n="material-feature-3-4">100%可生物降解。黄麻纤维由植物茎皮提取，主要成分为纤维素（60%）+木质素（20%），不含塑料或合成添加剂。丢弃后可在自然环境中被微生物分解，最终转化为水、二氧化碳和有机质，不会残留微塑料。</li>
+                            <li data-i18n="material-feature-3-5">独特的自然色泽。我们的产品保留黄麻纤维原有的的浅金色调，在室内光线下呈现类似稻草堆的哑光质感。</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-image">
+                        <img src="./img/抗污介绍.JPG" alt="抗污技术">
+                    </div>
+                    <div class="material-info">
+                        <h3 data-i18n="material-title-4">抗污技术</h3>
+                        <p data-i18n="material-desc-4">我们的抗污系列采用先进技术处理，在保持天然材料特性的同时，赋予地毯优异的抗污性能。特殊处理使地毯表面形成保护层，有效防止污渍渗透。</p>
+                        <ul class="material-features">
+                            <li data-i18n="material-feature-4-1">特殊防污处理技术。我们使用的是荷叶效应进行纳米级的抗污处理，在剑麻纤维表面形成微米级凹凸纹理，模拟荷叶表面的乳突结构。水滴接触后会形成球状滚落（接触角>150°），并带走灰尘。采用无氟防水剂（如基于植物蜡的纳米涂层），避免传统PFAS化学品的环境风险。</li>
+                            <li data-i18n="material-feature-4-2">有效防止液体渗透。接触角 >150°（普通剑麻约105°），水滴呈完美球状，滚动角&lt5°，液体极易滚落，带走表面灰尘（自清洁效应），抗渗透时间 >30分钟（咖啡、红酒等常见液体。</li>
+                            <li data-i18n="material-feature-4-3">易于清洁维护。传统地毯的液体渗入纤维后 滋生细菌、产生异味，荷叶效应处理后的剑麻 仅表面接触，污渍不会渗入内部，也更耐脏，水滴、咖啡、红酒等接触表面后 形成水珠（接触角>150°），用纸巾一擦即净，油性污渍（如酱汁、食用油）也无法渗透，30分钟内擦拭无痕</li>
+                            <li data-i18n="material-feature-4-4">保持天然材料特性。剑麻纤维本身具有较高的天然疏水性，在不破坏剑麻纤维的情况下，通过纳米级表面改性，进一步提升其防污的性能，保留了剑麻纤维原有的性能和色泽纹路。</li>
+                            <li data-i18n="material-feature-4-5">延长地毯使用寿命。液体不渗透 → 避免潮湿导致的 纤维霉变、脆化（普通剑麻遇水易腐），灰尘不嵌入 → 减少清洁时的 摩擦损耗（吸尘即可，无需强力刷洗）防紫外线：纳米层反射阳光，延缓 氧化褪色（比未处理剑麻耐晒2倍），抗油污酸蚀：咖啡、果汁等不会 腐蚀纤维结构</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-image">
+                        <img src="./img/乳胶介绍.jpeg" alt="抗污技术">
+                    </div>
+                    <div class="material-info">
+                        <h3 data-i18n="material-title-5">天然乳胶底背</h3>
+                        <p data-i18n="material-desc-5">我们的每一块产品都以天然乳胶作为底背材料，我们强烈，并坚定的拒绝使用污染性严重的任何化学合成胶水等用来制作，我们坚持贯穿让自然走进生活的产品理念，用心制作</p>
+                        <ul class="material-features">
+                            <li data-i18n="material-feature-5-1">0毒害挥发。天然乳胶含 橡胶烃+少量蛋白质，无甲醛/苯等致癌物（检测报告显示TVOC≈0）而化学胶水含 聚氨酯/PVC溶剂，持续释放甲醛（3-15年缓释期）。</li>
+                            <li data-i18n="material-feature-5-2">呼吸式粘合。乳胶底背有 数百万微孔，透气防潮（湿度调节能力比胶水强8倍），而胶水层完全封闭，易导致地板发霉（尤其地暖环境）。</li>
+                            <li data-i18n="material-feature-5-3">越用越牢固。 轻微软化渗透纤维，形成永久性结合（5年后剥离强度仍＞3N/cm），而  化学胶水会 脆化粉化，2年后出现「嘎吱」异响。</li>
+                            <li data-i18n="material-feature-5-4">天然环保。乳胶底背废弃后可 堆肥降解（180天分解），可以自然微生物降解，而胶水地毯属于 有害垃圾（含不可降解聚合物）。</li>
+                            <li data-i18n="material-feature-5-5">多花30%预算选天然乳胶底背，省下未来10年的健康隐患+维修费用！天然乳胶不释放任何有害气体，是呼吸式的粘合方式，是最具有安全健康，0污染0排放的健康材料，而劣质胶水所释放的 乙二醇醚 会损伤神经系统（欧盟已禁用），更换地毯时胶水残留更会腐蚀地板（实木地板修复成本￥800+/㎡），所造成的健康问题和经济损失是巨大的。</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- 店铺页面 -->
+    <section id="stores" class="page-section" style="display: none; padding-top: 120px;">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-i18n="stores-title">品牌店铺</h2>
+                <p data-i18n="stores-subtitle">亲临体验，感受自然质感</p>
+            </div>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; margin-bottom: 60px;">
+                <div style="flex: 1; min-width: 300px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <div style="height: 250px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="杭州旗舰店" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 30px;">
+                        <h3 style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 15px;" data-i18n="store-hangzhou">杭州旗舰店</h3>
+                        <p style="margin-bottom: 15px; color: #666;"><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent);"></i>杭州市余杭区中泰街道文艺集镇43栋</p>
+                        <p style="margin-bottom: 15px; color: #666;"><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent);"></i>+86 136 6660 2386</p>
+                        <p style="margin-bottom: 20px; color: #666;"><i class="fas fa-clock" style="margin-right: 10px; color: var(--accent);"></i><span data-i18n="store-hours">每日 9:00 - 00:00</span></p>
+                        <a href="https://tasibeljjyp.tmall.com/" class="btn" style="width: 100%; text-align: center;" data-i18n="navigate">导航前往</a>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                    <div style="height: 250px; overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="上海概念店" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div style="padding: 30px;">
+                        <h3 style="font-size: 1.5rem; color: var(--secondary); margin-bottom: 15px;" data-i18n="store-shanghai">杭州概念店</h3>
+                        <p style="margin-bottom: 15px; color: #666;"><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--accent);"></i>杭州市临安区xxxxxx号</p>
+                        <p style="margin-bottom: 15px; color: #666;"><i class="fas fa-phone" style="margin-right: 10px; color: var(--accent);"></i>+86 21 6888 9999</p>
+                        <p style="margin-bottom: 20px; color: #666;"><i class="fas fa-clock" style="margin-right: 10px; color: var(--accent);"></i><span data-i18n="store-hours">每日 8:00 - 17:00</span></p>
+                        <a href="https://tasibeljjyp.tmall.com/" class="btn" style="width: 100%; text-align: center;" data-i18n="navigate">导航前往</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: #f9f7f0; padding: 40px; border-radius: 10px; margin-top: 50px;">
+                <h3 style="font-size: 1.8rem; color: var(--secondary); margin-bottom: 20px; text-align: center;" data-i18n="store-services">店铺体验服务</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                    <div style="text-align: center; flex: 1; min-width: 200px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-vector-square" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;" data-i18n="service-1">空间规划</h4>
+                        <p style="color: #666;" data-i18n="service-desc-1">专业人员提供空间搭配建议</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 200px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-paint-roller" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;" data-i18n="service-2">定制服务</h4>
+                        <p style="color: #666;" data-i18n="service-desc-2">根据需求定制尺寸、颜色和包边</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 200px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-truck" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;" data-i18n="service-3">配送服务</h4>
+                        <p style="color: #666;" data-i18n="service-desc-3">专业团队可配送上门</p>
+                    </div>
+                    <div style="text-align: center; flex: 1; min-width: 200px;">
+                        <div style="width: 80px; height: 80px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-hands" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <h4 style="color: var(--dark); margin-bottom: 10px;" data-i18n="service-4">保养指导</h4>
+                        <p style="color: #666;" data-i18n="service-desc-4">专业地毯保养指导服务</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社会责任页面 -->
+<section id="responsibility" class="page-section" style="display: none; padding-top: 120px;">
+    
+    <!-- 四盒子布局开始 -->
+    <div class="csr-container">
+        <!-- 左上角盒子 - 企业社会责任 -->
+        <div class="csr-text-box">
+            <h1 data-i18n="responsibility-title">企业社会责任</h1>
+            <p data-i18n="responsibility-desc-1">我们致力于通过可持续的商业实践为社会创造长期价值</p>
+            <p data-i18n="responsibility-desc-2">将环保理念融入产品生命周期的每一个环节</p>
+        </div>
+
+        <!-- 右上角盒子 - 图片 -->
+        <div class="csr-image-box">
+            <img src="./img/产品理念1.jpeg" alt="企业社会责任图片">
+        </div>
+
+        <!-- 左下角盒子 - 我们的行动 -->
+        <div class="actions-box">   
+            <h3 data-i18n="our-actions">我们的行动</h3>
+            <div class="actions-content">
+                <div class="action-item">
+                    <h4 data-i18n="action-1">环境保护</h4>
+                    <p data-i18n="action-desc-1">采用可再生材料，减少碳足迹</p>
+                </div>
+                <div class="action-item">
+                    <h4 data-i18n="action-2">社区支持</h4>
+                    <p data-i18n="action-desc-2">支持当地教育和小微企业发展</p>
+                </div>
+            </div>
+            <div class="fair-trade">
+                <h4 data-i18n="action-3">公平贸易</h4>
+                <p data-i18n="action-desc-3">确保供应商获得公平报酬和良好工作条件</p>
+            </div>
+        </div>
+
+        <!-- 右下角盒子 - 图片 -->
+        <div class="csr-image-box-small">
+            <img src="./img/社会责任1.jpeg" alt="企业行动图片">
+        </div>
+    </div>
+    <!-- 四盒子布局结束 -->
+        <div class="founder-container">
+            <div class="founder-header">
+                <div class="founder-main-title">FOUNDER'S MESSAGE</div>
+                <div class="founder-sub-title" data-i18n="founder-subtitle">创始人寄语</div>
+            </div>
+
+            <div class="founder-content">
+                <div class="founder-image-container">
+                    <img src="./img/创始人.JPG" alt="创始人" class="founder-image">
+                <div class="founder-signature" data-i18n="founder-signature">TASIBEL创始人/CEO 吴静</div>
+            </div>
+
+                <div class="founder-text">
+                    <div class="text-box">
+                        <p data-i18n="founder-quote">TASIBEL创立于2025年,源于对地毯艺术的热爱。我们相信地毯应该融入日常生活,为每个人带来愉悦和启发。</p>
+                        <p data-i18n="founder-quote-2">#</p>
+                        <p data-i18n="founder-quote-3">#</p>
+                    </div>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+    <!-- 联系我们页面 -->
+    <section id="contact" class="page-section" style="display: none; padding-top: 120px;">
+        <div class="contact">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 data-i18n="contact-title">联系我们</h2>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact-address">店铺地址</h4>
+                                <p>杭州市余杭区中泰街道文艺集镇43栋</p>
+                                <p>杭州市临安区xxxxxx号</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact-phone">联系电话</h4>
+                                <p>+86 136 6660 2386</p>
+                                <p>+86 21 8888 9999</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4 data-i18n="contact-email">电子邮箱</h4>
+                                <p>info@marvelcarpet.com</p>
+                                <p>service@marvelcarpet.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-xiaohongshu"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name" data-i18n="form-name">姓名</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="form-email">邮箱</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" data-i18n="form-phone">电话</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-i18n="form-message">留言</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-i18n="form-submit">发送消息</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+
+        <div class="content-wrapper">
+        <div class="text-content">
+            <h2 data-i18n="footer-main-title">每一张地毯，每一根纱线，无论完美是否，只享受这一刻的静宁</h2>
+            <div class="staday">
+                <p data-i18n="footer-desc-1">从客户角度出发，我们不断改善，优化，精准迭代，推陈出新</p>
+                <p data-i18n="footer-desc-2">我们的研发能力不滞后于需求，而是前瞻性地洞察市场</p>
+                <p data-i18n="footer-desc-3">在剑麻地毯领域，我们一直秉承着绿色安全，可持续发展的理念</p>
+                <p data-i18n="footer-desc-4">2024年秋季，我们已有35款新品面市，走进千家万户</p>
+            </div>
+        </div>
+        <div class="image-content">
+            <img src="./img/首页.JPG" alt="剑麻地毯展示">
+        </div>
+    </div>
+
+    <div class="bottom-text">
+        <p data-i18n="footer-bottom-1">每一款地毯均是技艺与创意的完美融合</p>
+        <p data-i18n="footer-bottom-2">剑麻的天然坚韧于我们不断创新的能力相得益彰</p>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-col">
+                    <h3 data-i18n="footer-about">关于TASIBEL</h3>
+                    <p data-i18n="footer-about-desc">我们是一家专注于给每一位客户打造舒适生活的地毯旗舰店，致力于打造性能、实用与美观共存的剑麻地毯,给每一位产品使用者带来最好的体验</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-weibo"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-weixin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer-links">快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-i18n="footer-home">首页</a></li>
+                        <li><a href="#series" data-i18n="footer-series">产品系列</a></li>
+                        <li><a href="#philosophy" data-i18n="footer-philosophy">品牌理念</a></li>
+                        <li><a href="#materials" data-i18n="footer-materials">材料介绍</a></li>
+                        <li><a href="#stores" data-i18n="footer-stores">品牌店铺</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3 data-i18n="footer-service">客户服务</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-i18n="footer-guide">购物指南</a></li>
+                        <li><a href="#" data-i18n="footer-delivery">实例案例</a></li>
+                        <li><a href="#" data-i18n="footer-return">放置说明</a></li>
+                        <li><a href="#" data-i18n="footer-faq">清洁说明</a></li>
+                        <li><a href="#" data-i18n="footer-privacy">隐私政策</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h3 data-i18n="footer-newsletter">订阅资讯</h3>
+                    <!-- <p data-i18n="footer-newsletter-desc">订阅我们的邮件，获取新品发布和独家优惠信息</p> -->
+                    <p data-i18n="footer-qq-email">QQ邮箱：10086@163.com</p>
+                    <br>
+                    <!-- <form class="newsletter-form">
+                        <input type="email" placeholder="您的邮箱地址" class="newsletter-input" data-i18n-placeholder="footer-email-placeholder">
+                        <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form> -->
+                    <br>
+                    <p data-i18n="footer-business">商务合作：</p>
+                    <img  style="width: 120px;" src="./img/二维码.png" alt="商务合作二维码">
+                        <!-- <div class="qr-container">
+                            <div>
+                                <h2 class="toop">商务合作</h2>
+                            </div>
+                           
+                        </div> -->
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 TASIBEL. <span data-i18n="footer-rights">保留所有权利</span> | 浙ICP备12345678号</p>
+                
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // 语言切换功能
+        const translations = {
+            zh: {
+                // 导航
+                "nav-home": "首页",
+                "nav-series": "系列",
+                "nav-philosophy": "品牌理念",
+                "nav-materials": "材料介绍",
+                "nav-stores": "线下店铺",
+                "nav-responsibility": "社会责任",
+                "nav-contact": "联系我们",
+                
+                // 语言切换
+                "lang-zh": "中文",
+                "lang-en": "English",
+                
+                // 产品介绍部分
+                "section-title-1": "纤维科技抗污技术",
+                "section-desc-1-1": "我们突破传统材质局限，采用仿生荷叶抗污纤维技术，在纱线分子层面构建智能防护盾。通过三维立体编织工艺与特种疏水疏油涂层的完美结合。",
+                "section-desc-1-2": "表面疏水层主动排斥液体渗透，筑起天然屏障，内嵌抗菌粒子有效抑制微生物滋生，智能分解层可催化降解有机污渍。",
+                "section-desc-1-3": "这不仅是面料的升级，更是生活方式的革新——从此告别频繁清洗，纵享从容洁净时光。",
+                
+                "section-title-2": "匠心工艺 民纺臻品",
+                "section-desc-2-1": "纯手工编织，用耐心成毯，匠心精神渗透纺织，每一根丝线都承载着匠人的呼吸与温度，每一次穿引都是对完美的执着追寻。",
+                "section-desc-2-2": "指尖上的艺术，针针用心，慢工细活，以一针一线就手工琦梦，传统编结技法与现代美学交融，造就可传世的纺织艺术。",
+                "section-desc-2-3": "我们相信，真正的奢华不在于速度，而在于一针一线里注入的生命力——那是机器永远无法复制的温度与灵魂。谨以此匠心臻品，致敬每一个懂得等待的美好人生。",
+                
+                "section-title-3": "天然乳胶 睡眠珍宝",
+                "section-desc-3-1": "我们甄选的天然乳胶，源自东南亚优质橡胶林，每一滴乳胶汁液都凝聚着热带雨林的精华，经过匠人的精心炼制而成。",
+                "section-desc-3-2": "由天然乳胶发泡工艺制成，具有耐磨损，耐高温，透气，防滑防摔功能，属于有机物健康环保可降解材料，寿命长，不掉渣，好打理。",
+                "section-desc-3-3": "真正的优质睡眠应该如同回归母体般安心。是连接人与自然的美好媒介——让您在都市生活中，依然能感受到热带雨林的呼吸韵律。",
+                
+                "section-title-4": "纤维科技抗污技术",
+                "section-desc-4-1": "我们突破传统材质局限，采用仿生荷叶抗污纤维技术，在纱线分子层面构建智能防护盾。通过三维立体编织工艺与特种疏水疏油涂层的完美结合。",
+                "section-desc-4-2": "表面疏水层主动排斥液体渗透，筑起天然屏障，内嵌抗菌粒子有效抑制微生物滋生，智能分解层可催化降解有机污渍。",
+                "section-desc-4-3": "这不仅是面料的升级，更是生活方式的革新——从此告别频繁清洗，纵享从容洁净时光。",
+                
+                "section-title-5": "匠心工艺 民纺臻品",
+                "section-desc-5-1": "纯手工编织，用耐心成毯，匠心精神渗透纺织，每一根丝线都承载着匠人的呼吸与温度，每一次穿引都是对完美的执着追寻。",
+                "section-desc-5-2": "指尖上的艺术，针针用心，慢工细活，以一针一线就手工琦梦，传统编结技法与现代美学交融，造就可传世的纺织艺术。",
+                "section-desc-5-3": "我们相信，真正的奢华不在于速度，而在于一针一线里注入的生命力——那是机器永远无法复制的温度与灵魂。谨以此匠心臻品，致敬每一个懂得等待的美好人生。",
+                
+                // 轮播图
+                "carousel-title-1": "倾听自然的<span>静谧语言</span>",
+                "carousel-desc-1": "甄选剑麻，内敛奢华，建立与大自然沟通的语言/来自植物的轻吻",
+                "carousel-title-2": "来自植物的亲吻，聆听<span>植物的呼吸</span>",
+                "carousel-desc-2": "感受自然的触感，体验植物纤维带来的舒适与温暖",
+                "carousel-title-3": "自然与艺术<span>的完美融合</span>",
+                "carousel-desc-3": "每一块地毯都是大自然的馈赠，精心编织的艺术品",
+                "explore-series": "探索系列",
+                "learn-materials": "了解材料",
+                "learn-philosophy": "了解理念",
+                "explore-series2": "认识我们",
+                "learn-materials2": "我们的责任",
+                "learn-philosophy2": "订购产品",
+                
+                // 产品系列
+                "products-title": "产品系列",
+                "products-subtitle": "探索我们与自然沟通的桥梁艺术品",
+                "product-category-1": "剑麻系列",
+                "product-title-1": "剑麻小螺纹",
+                "product-category-2": "羊毛系列",
+                "product-title-2": "剑麻-羊毛小螺纹",
+                "product-category-3": "黄麻系列",
+                "product-title-3": "黄麻小螺纹",
+                "product-category-4": "抗污系列",
+                "product-title-4": "抗污小螺纹",
+                
+                // 品牌理念
+                "philosophy-title": "TASIBEL",
+                "philosophy-subtitle": "产品理念",
+                "philosophy-desc": "相拥并聆听植物的气息,让自然走进生活，让地毯融入生活的一部分,我们致力于打造性能、实用与美观共存的剑麻地毯,采用天然产物不添加任何化学物质的产品。给每一位产品使用者都带来美好的体验感。",
+                "our-story": "了解我们的故事",
+                
+                // 系列页面
+                "series-title": "地毯系列",
+                "series-subtitle": "探索我们精心设计的各种地毯系列",
+                "filter-all": "全部系列",
+                "filter-sisal": "剑麻系列",
+                "filter-wool": "剑麻抗污系列",
+                "filter-jute": "黄麻系列",
+                "filter-stain": "羊毛系列",
+                "series-category-1": "圆觉系列",
+                "series-title-1": "剑麻小螺纹",
+                "series-category-2": "圆觉加厚系列",
+                "series-title-2": "剑麻大螺纹",
+                "series-category-3": "丹鸟系列",
+                "series-title-3": "剑麻鱼骨纹",
+                "series-category-4": "山君系列",
+                "series-title-4": "剑麻虎眼纹",
+                "series-category-5": "风栖系列",
+                "series-title-5": "剑麻大斜纹",
+
+                "series-category-6": "新西兰羊毛系列",
+                "series-title-6": "剑麻-羊毛大螺纹/燕麦白",
+                "series-category-7": "新西兰羊毛系列",
+                "series-title-7": "剑麻-羊毛大螺纹/沙漠驼",
+                "series-category-8": "新西兰羊毛系列",
+                "series-title-8": "剑麻-羊毛大螺纹/大象灰",
+                "series-category-10": "澳洲羊毛系列",
+                "series-title-10": "剑麻-羊毛虎眼纹/皓月",
+                "series-category-11": "澳洲羊毛系列",
+                "series-title-11": "剑麻-羊毛虎眼纹/甘石",
+                "series-category-12": "澳洲羊毛系列",
+                "series-title-12": "剑麻-羊毛虎眼纹/迷楼",
+
+                "series-category-13": "黄麻系列",
+                "series-title-13": "机织黄麻-小螺纹",
+                "series-category-14": "黄麻系列",
+                "series-title-14": "机织黄麻-鱼骨纹",
+                "series-category-15": "黄麻系列",
+                "series-title-15": "机织黄麻-虎眼纹",
+                "series-category-16": "黄麻系列",
+                "series-title-16": "螺纹编织黄麻 ",
+                "series-category-17": "黄麻系列",
+                "series-title-17": "拼接黄麻",
+                "series-category-18": "黄麻系列",
+                "series-title-18": "提花黄麻",
+
+                "series-category-19": "剑麻抗污系列",
+                "series-title-19": "剑麻抗污小螺纹",
+                "series-category-20": "剑麻抗污系列",
+                "series-title-20": "剑麻抗污小斜纹",
+                "series-category-21": "剑麻抗污系列",
+                "series-title-21": "剑麻抗污鱼骨纹",
+                "series-category-22": "剑麻抗污系列",
+                "series-title-22": "剑麻抗污井字纹",
+                "series-category-23": "剑麻抗污系列",
+                "series-title-23": "剑麻抗污虎眼纹",
+                "series-category-24": "剑麻抗污系列",
+                "series-title-24": "剑麻抗污大斜纹",
+
+                
+                // 品牌理念页面
+                "brand-philosophy-title": "品牌理念",
+                "brand-philosophy-subtitle": "感受自然与艺术的完美融合",
+                "brand-philosophy-desc": "TASIBEL源于对自然的敬畏和对艺术的追求。我们相信每一块地毯都应该是一个故事，讲述着大自然的馈赠和人类的匠心。我们的理念是\"让自然走进生活\"，通过地毯这一载体，将大自然的宁静、温暖和美丽带入您的家居空间。",
+                "philosophy-item-1": "自然为本",
+                "philosophy-item-desc-1": "精选纯天然材料，尊重自然循环，坚持可持续发展理念，我们不做自然的索取者，而愿成为自然的对话者，与自然和谐共鸣",
+                "philosophy-item-2": "匠心工艺",
+                "philosophy-item-desc-2": "传承传统手工艺，每件作品都凝聚工匠的心血与智慧，因为懂得，器物亦有生命；唯有匠心，能让物质拥有灵魂。",
+                "philosophy-item-3": "艺术表达",
+                "philosophy-item-desc-3": "将自然之美转化为艺术语言，创造独特的地毯艺术，当阳光穿过编织缝隙在地面投下斑驳光影时，当赤脚感受到精心计算的凹凸纹理的触感，您将触摸到非洲大陆的心跳。",
+                "quote-text": "\"地毯不仅是脚下的温暖，更是连接人与自然的桥梁。每一根纤维都承载着大地的气息，每一次编织都是与自然的对话。\"",
+                "quote-author": "—— TASIBEL创始人   吴静",
+                
+                // 材料介绍
+                "materials-title": "材料介绍",
+                "materials-subtitle": "精选纯天然材料，感受自然质感",
+                "material-title-1": "剑麻",
+                "material-desc-1": "剑麻是一种天然硬质纤维，原产于墨西哥，现在广泛种植于热带地区。剑麻地毯在空间内放置具有多重优势，不仅美观耐用，还能调节室内环境、提升居住者的生活质量。同时，其环保与可持续的特性也符合现代人对于绿色生活的追求。",
+                "material-feature-1-1": "由天然剑麻纤维制成，不含任何化学添加剂，是100%绿色环保的家居用品。其剑麻作为可再生资源，种植和采集过程也有助于保护生态环境，推动可持续发展",
+                "material-feature-1-2": "剑麻纤维具有优异的耐磨性和耐久性，其结构紧密，质地坚韧，可以承受日常高强度踩踏和磨损，使用寿命为4-5年",
+                "material-feature-1-3": "天然防剑麻为环保可降解，采用可再生、可循环利用的环保材料，确保室内空气的清新和健康，为人们提供一个安全、舒适的居住环境",
+                "material-feature-1-4": "环保可降地毯具有一定的保温性能，其含有一定的水分，能够随着外部环境的变化吸收或释放水分，帮助保持室内温度的稳定，减少能源消耗",
+                "material-feature-1-5": "独特的自然纹理,追求天然、环保和实用的家居装饰理念。",
+                "material-title-2": "新西兰羊毛",
+                "material-desc-2": "我我们精选澳洲新西兰优质羊毛，源自世界顶级牧场，澳洲羊毛以其卓越品质闻名全球。其纤维长而柔软，具有优异的保暖性和回弹性，其纯净、柔软和耐用性无可厚非。每一根纤维都是凝聚阳光与草原的精华。",
+                "material-feature-2-1": "天然保暖，冬暖夏凉。每一簇纤维都是阳光与草场的结晶，每根羊毛纤维含数百万个吸湿微孔，自动调节湿度平衡，天然卷曲结构形成保温空气层，热阻值比化纤高3倍。",
+                "material-feature-2-2": "优异的吸湿排湿性能。每根羊毛纤维表面分布着数千个鳞片层，形成天然的吸湿通道，根据实时情况，羊毛会吸收或释放湿气，可以恒定室内温度，其内部角蛋白分子能吸收自重30%的水分而不觉潮湿，纤维中空结构创造“毛细现象”，实现快速吸湿-扩散-蒸发循环。",
+                "material-feature-2-3": "天然阻燃，安全可靠。羊毛的天然高氮含量（约16%）使其着火点高达600℃，遇火时纤维碳化形成绝缘碳，阻隔氧气接触，极限氧指数（LOI）达25%，远超国际阻燃标准，燃烧时所释放的毒气烟气相对于其他纤维会更少。",
+                "material-feature-2-4": "抗污易清洁。羊毛因其特殊分子结构，立体毛丛结构使灰尘会悬浮于纤维表层， 静电吸附力也仅为化纤的1/3，减少灰尘附着，其纤维PH值呈弱酸性，抑制细菌滋生（抗菌率＞99%",
+                "material-feature-2-5": "柔软舒适，触感极佳。羊毛纤维具有7层立体纤维结构，缓冲性能比普通地毯高60%，因其动态回弹技术，受压后0.3秒恢复原状，还具有天然的弹簧状结构（折合20000次而不会断裂）",
+                "material-title-3": "黄麻",
+                "material-desc-3": "黄麻是一种生长迅速的天然植物纤维，作为杂草界的“金色纤维”，其具有优异的强度和耐用性。黄麻纤维环保可降解，以其独特的自然属性成就绿色生活。用最朴素的自然纤维，编织最高级的可持续生活。",
+                "material-feature-3-1": "高强度，耐用性好。黄麻纤维比剑麻更细软，但韧性极强，反复踩压不易断裂，抗拉强度高，编织后结构紧密，长期使用不易变形，适合高人流量区域，黄麻纤维吸湿性强，能减少静电积聚，灰尘附着较少，维护也更方便。",
+                "material-feature-3-2": "天然抗菌防霉，天然黄麻纤维含有木质素（Lignin）和果胶（Pectin），能破坏微生物的细胞壁，减少细菌繁殖，因其纤维表面较光滑，也不易附着污垢和细菌（相比棉麻更卫生）。",
+                "material-feature-3-3": "吸湿透气，调节湿度。黄麻纤维因其天然的多孔结构和吸湿特性，被誉为“会呼吸的纤维”，黄麻的吸湿性很强（回潮率约12%），能快速吸收环境湿气，避免潮湿积存（但干燥较慢，需保持通风），天然多孔结构促进空气流通，也抑制着厌氧霉菌生长",
+                "material-feature-3-4": "100%可生物降解。黄麻纤维由植物茎皮提取，主要成分为纤维素（60%）+木质素（20%），不含塑料或合成添加剂。丢弃后可在自然环境中被微生物分解，最终转化为水、二氧化碳和有机质，不会残留微塑料。",
+                "material-feature-3-5": "独特的自然色泽。我们的产品保留黄麻纤维原有的的浅金色调，在室内光线下呈现类似稻草堆的哑光质感。",
+                "material-title-4": "抗污技术",
+                "material-desc-4": "我们的抗污系列采用先进技术处理，在保持天然材料特性的同时，赋予地毯优异的抗污性能。特殊处理使地毯表面形成保护层，有效防止污渍渗透。",
+                "material-feature-4-1": "特殊防污处理技术。我们使用的是荷叶效应进行纳米级的抗污处理，在剑麻纤维表面形成微米级凹凸纹理，模拟荷叶表面的乳突结构。水滴接触后会形成球状滚落（接触角>150°），并带走灰尘。采用无氟防水剂（如基于植物蜡的纳米涂层），避免传统PFAS化学品的环境风险。",
+                "material-feature-4-2": "有效防止液体渗透。接触角 >150°（普通剑麻约105°），水滴呈完美球状，滚动角&lt5°，液体极易滚落，带走表面灰尘（自清洁效应），抗渗透时间 >30分钟（咖啡、红酒等常见液体。",
+                "material-feature-4-3": "易于清洁维护。传统地毯的液体渗入纤维后 滋生细菌、产生异味，荷叶效应处理后的剑麻 仅表面接触，污渍不会渗入内部，也更耐脏，水滴、咖啡、红酒等接触表面后 形成水珠（接触角>150°），用纸巾一擦即净，油性污渍（如酱汁、食用油）也无法渗透，30分钟内擦拭无痕",
+                "material-feature-4-4": "保持天然材料特性。剑麻纤维本身具有较高的天然疏水性，在不破坏剑麻纤维的情况下，通过纳米级表面改性，进一步提升其防污的性能，保留了剑麻纤维原有的性能和色泽纹路。",
+                "material-feature-4-5": "延长地毯使用寿命。液体不渗透 → 避免潮湿导致的 纤维霉变、脆化（普通剑麻遇水易腐），灰尘不嵌入 → 减少清洁时的 摩擦损耗（吸尘即可，无需强力刷洗）防紫外线：纳米层反射阳光，延缓 氧化褪色（比未处理剑麻耐晒2倍），抗油污酸蚀：咖啡、果汁等不会 腐蚀纤维结构",
+                "material-desc-5": "天然乳胶",
+                "material-feature-5-1": "我们的每一块产品都以天然乳胶作为底背材料，我们强烈，并坚定的拒绝使用污染性严重的任何化学合成胶水等用来制作，我们坚持贯穿让自然走进生活的产品理念，用心制作",
+                "material-feature-5-2": "0毒害挥发。天然乳胶含 橡胶烃+少量蛋白质，无甲醛/苯等致癌物（检测报告显示TVOC≈0）而化学胶水含 聚氨酯/PVC溶剂，持续释放甲醛（3-15年缓释期）。",
+                "material-feature-5-3": "呼吸式粘合。乳胶底背有 数百万微孔，透气防潮（湿度调节能力比胶水强8倍），而胶水层完全封闭，易导致地板发霉（尤其地暖环境）。",
+                "material-feature-5-4": "越用越牢固。 轻微软化渗透纤维，形成永久性结合（5年后剥离强度仍＞3N/cm），而  化学胶水会 脆化粉化，2年后出现「嘎吱」异响。",
+                "material-feature-5-5": "天然环保。乳胶底背废弃后可 堆肥降解（180天分解），可以自然微生物降解，而胶水地毯属于 有害垃圾（含不可降解聚合物）",
+                
+                // 店铺页面
+                "stores-title": "线上店铺",
+                "stores-subtitle": "亲临体验，感受自然质感",
+                "store-hangzhou": "杭州旗舰店",
+                "store-shanghai": "杭州概念店",
+                "store-hours": "每日 9:00 - 00:00",
+                "navigate": "导航前往",
+                "store-services": "店铺体验服务",
+                "service-1": "空间规划",
+                "service-desc-1": "专业人士提供空间搭配建议",
+                "service-2": "定制服务",
+                "service-desc-2": "根据需求定制尺寸、颜色和图案",
+                "service-3": "配送安装",
+                "service-desc-3": "专业团队上门配送服务",
+                "service-4": "保养指导",
+                "service-desc-4": "专业地毯保养指导服务",
+                
+                // 社会责任
+                "responsibility-title": "企业社会责任",
+                "responsibility-desc-1": "TASIBEL的使命是\"绿色气息，健康融入\"，我们始终坚持做一个有温度的品牌。为了实现这一使命，我们深刻的意识到，我们必须具备社会责任感和前瞻意识，肩负起中国地毯领导品牌的责任。",
+                "responsibility-desc-2": "我们积极履行企业社会责任，在乡村振兴、环境、供应链、女性关怀及员工公益等领域投入资源，推动产品创新、技术升级和环境保护，为消费者、行业和社会创造价值。",
+                "responsibility-actions": "我们的行动",
+                "action-1": "环境保护",
+                "action-desc-1": "每张艺术品都选取可持续天然植物的产物作为原料，无化学材料添加制作而成，与环境以诚相待，携手维护",
+                "action-2": "社区支持",
+                "action-desc-2": "支持乡村手工艺人，传承传统编织技艺，每一块地毯都经于手工艺人与自然的交汇打磨，都是大自然的馈赠，精心编织的艺术品",
+                "action-3": "公平贸易",
+                "action-desc-3": "确保供应链透明，保障原材料生产者权益，也保护消费者的所有权益",
+                "founder-subtitle": "创始人寄语",
+                "founder-signature": "TASIBEL创始人/CEO 吴静",
+                "founder-quote": "TASIBEL创立于2025年,源于对地毯艺术的热爱。我们相信地毯应该融入日常生活,为每个人带来愉悦和启发。",
+                "founder-quote-2": "#",
+                "founder-quote-3": "#",
+                "founder-title": "TASIBEL创始人",
+                "our-actions": "我们的行动",
+                
+                // 联系我们
+                "contact-title": "联系我们",
+                "contact-address": "店铺地址",
+                "contact-phone": "联系电话",
+                "contact-email": "电子邮箱",
+                "form-name": "姓名",
+                "form-email": "邮箱",
+                "form-phone": "电话",
+                "form-message": "留言",
+                "form-submit": "发送消息",
+                
+                // 页脚
+                "footer-about": "关于TASIBEL",
+                "footer-about-desc": "我们是一家专注于给每一位客户打造舒适生活的地毯旗舰店，致力于打造性能、实用与美观共存的剑麻地毯,给每一位产品使用者带来最好的体验",
+                "footer-links": "快速链接",
+                "footer-home": "首页",
+                "footer-series": "产品系列",
+                "footer-philosophy": "品牌理念",
+                "footer-materials": "材料介绍",
+                "footer-stores": "线下店铺",
+                "footer-service": "客户服务",
+                "footer-guide": "购物指南",
+                "footer-delivery": "实例案例",
+                "footer-return": "放置说明",
+                "footer-faq": "清洁说明",
+                "footer-privacy": "隐私政策",
+                "footer-newsletter": "订阅资讯",
+                "footer-newsletter-desc": "订阅我们的邮件，获取新品发布和独家优惠信息",
+                "footer-email-placeholder": "您的邮箱地址",
+                "footer-qq-email": "QQ邮箱：10086@163.com",
+                "footer-business": "商务合作：",
+                "footer-rights": "保留所有权利",
+                
+                // 页脚主要内容
+                "footer-main-title": "每一张地毯，每一根纱线，无论完美是否，只享受这一刻的静宁",
+                "footer-desc-1": "从客户角度出发，我们不断改善，优化，精准迭代，推陈出新",
+                "footer-desc-2": "我们的研发能力不滞后于需求，而是前瞻性地洞察市场",
+                "footer-desc-3": "在剑麻地毯领域，我们一直秉承着绿色安全，可持续发展的理念",
+                "footer-desc-4": "2024年秋季，我们已有35款新品面市，走进千家万户",
+                "footer-bottom-1": "每一款地毯均是技艺与创意的完美融合",
+                "footer-bottom-2": "剑麻的天然坚韧于我们不断创新的能力相得益彰"
+            },
+            en: {
+                // 导航
+                "nav-home": "Home",
+                "nav-series": "Series",
+                "nav-philosophy": "Philosophy",
+                "nav-materials": "Materials",
+                "nav-stores": "Stores",
+                "nav-responsibility": "Responsibility",
+                "nav-contact": "Contact",
+                
+                // 语言切换
+                "lang-zh": "中文",
+                "lang-en": "English",
+                
+                // 产品介绍部分
+                "section-title-1": "Fiber Technology Anti-Stain Technology",
+                "section-desc-1-1": "We break through traditional material limitations, adopting biomimetic lotus leaf anti-stain fiber technology to build intelligent protective shields at the yarn molecular level. Through the perfect combination of three-dimensional weaving technology and special hydrophobic and oleophobic coatings.",
+                "section-desc-1-2": "The surface hydrophobic layer actively repels liquid penetration, building natural barriers. Embedded antibacterial particles effectively inhibit microbial growth, and the intelligent decomposition layer can catalytically degrade organic stains.",
+                "section-desc-1-3": "This is not just an upgrade of fabrics, but a revolution in lifestyle - say goodbye to frequent washing and enjoy leisurely clean time.",
+                
+                "section-title-2": "Artisan Craftsmanship Folk Textile Masterpiece",
+                "section-desc-2-1": "Pure hand weaving, creating carpets with patience. The spirit of craftsmanship permeates textiles. Every thread carries the breath and temperature of the craftsman, and every threading is a persistent pursuit of perfection.",
+                "section-desc-2-2": "Art at fingertips, every stitch with care, slow and meticulous work, creating handmade dreams with every thread. Traditional knotting techniques blend with modern aesthetics to create textile art that can be passed down through generations.",
+                "section-desc-2-3": "We believe that true luxury lies not in speed, but in the vitality injected into every stitch - that is the warmth and soul that machines can never replicate. With this masterpiece of craftsmanship, we pay tribute to every beautiful life that knows how to wait.",
+                
+                "section-title-3": "Natural Latex Sleep Treasure",
+                "section-desc-3-1": "Our carefully selected natural latex comes from high-quality rubber forests in Southeast Asia. Every drop of latex sap condenses the essence of tropical rainforests and is carefully refined by craftsmen.",
+                "section-desc-3-2": "Made from natural latex foaming technology, it has wear resistance, high temperature resistance, breathability, anti-slip and anti-fall functions. It is an organic, healthy, environmentally friendly and degradable material with long life, no debris, and easy maintenance.",
+                "section-desc-3-3": "True quality sleep should be as peaceful as returning to the womb. It is a beautiful medium connecting people and nature - allowing you to still feel the breathing rhythm of tropical rainforests in urban life.",
+                
+                "section-title-4": "Fiber Technology Anti-Stain Technology",
+                "section-desc-4-1": "We break through traditional material limitations, adopting biomimetic lotus leaf anti-stain fiber technology to build intelligent protective shields at the yarn molecular level. Through the perfect combination of three-dimensional weaving technology and special hydrophobic and oleophobic coatings.",
+                "section-desc-4-2": "The surface hydrophobic layer actively repels liquid penetration, building natural barriers. Embedded antibacterial particles effectively inhibit microbial growth, and the intelligent decomposition layer can catalytically degrade organic stains.",
+                "section-desc-4-3": "This is not just an upgrade of fabrics, but a revolution in lifestyle - say goodbye to frequent washing and enjoy leisurely clean time.",
+                
+                "section-title-5": "Artisan Craftsmanship Folk Textile Masterpiece",
+                "section-desc-5-1": "Pure hand weaving, creating carpets with patience. The spirit of craftsmanship permeates textiles. Every thread carries the breath and temperature of the craftsman, and every threading is a persistent pursuit of perfection.",
+                "section-desc-5-2": "Art at fingertips, every stitch with care, slow and meticulous work, creating handmade dreams with every thread. Traditional knotting techniques blend with modern aesthetics to create textile art that can be passed down through generations.",
+                "section-desc-5-3": "We believe that true luxury lies not in speed, but in the vitality injected into every stitch - that is the warmth and soul that machines can never replicate. With this masterpiece of craftsmanship, we pay tribute to every beautiful life that knows how to wait.",
+                
+                // 轮播图
+                "carousel-title-1": "Listen to Nature's<span>Quiet Language</span>",
+                "carousel-desc-1": "Selected sisal, understated luxury, building a language to communicate with nature/A gentle kiss from plants",
+                "explore-series": "Explore Series",
+                "carousel-title-2": "A Kiss from Plants, Listen to<span>Plant's Breathing</span>",
+                "carousel-desc-2": "Feel the touch of nature, experience the comfort and warmth brought by plant fibers",
+                "learn-materials": "Learn Materials",
+                "carousel-title-3": "Perfect Fusion of<span>Nature and Art</span>",
+                "carousel-desc-3": "Every carpet is a gift from nature, a carefully woven artwork",
+                "learn-philosophy": "Learn Philosophy",
+                "carousel-title-4": "Natural Plant Fiber<span>Formaldehyde-free and Glue-free</span>",
+                "carousel-desc-4": "A gift of sunshine from Tanzania, fibers writing dialogue",
+                "explore-series2": "About Us",
+                "carousel-title-5": "Nature is Right<span>Beside Us</span>",
+                "carousel-desc-5": "Grateful to nature, hand in hand with nature, creating a beautiful home",
+                "learn-materials2": "Our Responsibility",
+                "carousel-title-6": "Crystallization Across<span>Thousands of Kilometers</span>",
+                "carousel-desc-6": "Stitch by stitch, flowing like a long river of history",
+                "learn-philosophy2": "Order Products",
+                
+                // 产品系列
+                "products-title": "Product Series",
+                "products-subtitle": "Explore our bridge artworks that communicate with nature",
+                "product-category-1": "Sisal Series",
+                "product-title-1": "Sisal Small Twill",
+                "product-category-2": "Sisal Stain-Resistant Series",
+                "product-title-2": "Sisal - Stain-Resistant Small Twill",
+                "product-category-3": "Jute Series",
+                "product-title-3": "Twill Woven Jute",
+                "product-category-4": "Stain-Resistant Series",
+                "product-title-4": "Wool Large Twill",
+                
+                // 系列页面
+                "series-title": "Carpet Series",
+                "series-subtitle": "Explore our carefully designed various carpet series",
+                "filter-sisal": "Sisal Series",
+                "filter-wool": "Sisal Stain-Resistant Series",
+                "filter-jute": "Jute Series",
+                "filter-stain": "Wool Series",
+                
+                "series-category-1": "Yuanjue Series",
+                "series-title-1": "Sisal Small Twill",
+                "series-category-2": "Yuanjue Thick Series",
+                "series-title-2": "Sisal Large Twill",
+                "series-category-3": "Danniao Series",
+                "series-title-3": "Sisal Herringbone",
+                "series-category-4": "Shanjun Series",
+                "series-title-4": "Sisal Tiger Eye",
+                "series-category-5": "Fengqi Series",
+                "series-title-5": "Sisal Large Diagonal",
+                "series-category-6": "Sisal Stain-Resistant Series",
+                "series-title-6": "Sisal - Stain-Resistant Small Twill",
+                "series-category-7": "Sisal Stain-Resistant Series",
+                "series-title-7": "Sisal - Stain-Resistant Small Diagonal",
+                "series-category-8": "Sisal Stain-Resistant Series",
+                "series-title-8": "Sisal - Stain-Resistant Herringbone",
+                "series-category-9": "Sisal Stain-Resistant Series",
+                "series-title-9": "Sisal - Stain-Resistant Grid Pattern",
+                "series-category-10": "Sisal Stain-Resistant Series",
+                "series-title-10": "Sisal - Stain-Resistant Tiger Eye",
+                "series-category-11": "Sisal Stain-Resistant Series",
+                "series-title-11": "Sisal - Stain-Resistant Large Diagonal",
+                "series-category-12": "Machine Woven Jute Series",
+                "series-title-12": "Jute Small Twill",
+                "series-category-13": "Machine Woven Jute Series",
+                "series-title-13": "Jute Herringbone",
+                "series-category-14": "Machine Woven Jute Series",
+                "series-title-14": "Jute Tiger Eye",
+                "series-category-15": "Handmade Jute Series",
+                "series-title-15": "Twill Woven Jute",
+                "series-category-16": "Handmade Jute Series",
+                "series-title-16": "Spliced Jute",
+                "series-category-17": "Handmade Jute Series",
+                "series-title-17": "Jacquard Jute",
+                "series-category-18": "New Zealand Wool Series",
+                "series-title-18": "Sisal-Wool Large Twill/Oat White",
+                "series-category-19": "New Zealand Wool Series",
+                "series-title-19": "Sisal-Wool Large Twill/Desert Gray",
+                "series-category-20": "New Zealand Wool Series",
+                "series-title-20": "Sisal-Wool Large Twill/Elephant Gray",
+                "series-category-21": "Australian Wool Series",
+                "series-title-21": "Sisal-Tiger Eye/Bright Moon",
+                "series-category-22": "Australian Wool Series",
+                "series-title-22": "Sisal-Tiger Eye/Sweet Stone",
+                "series-category-23": "Australian Wool Series",
+                "series-title-23": "Sisal-Tiger Eye/Milou",
+                
+                // 品牌理念页面
+                "philosophy-title": "TASIBEL",
+                "philosophy-subtitle": "Product Philosophy",
+                "philosophy-desc": "Embrace and listen to the breath of plants, let nature enter life, let carpets integrate into our surroundings. We are committed to creating sisal carpets that combine performance, practicality and beauty, using natural products without adding any chemical substances. Bringing a wonderful experience to every product user.",
+                "our-story": "Learn Our Story",
+                
+                // 材料介绍页面
+                "material-title-5": "Natural Latex Backing",
+                "material-desc-5": "Every piece of our products uses natural latex as backing material. We strongly and firmly refuse to use any chemically synthesized glue with serious pollution for production. We insist on implementing the product concept of letting nature enter life and making with care.",
+                "material-feature-5-1": "Zero toxic volatilization. Natural latex contains rubber hydrocarbons + a small amount of protein, no formaldehyde/benzene and other carcinogens (test reports show TVOC≈0), while chemical glue contains polyurethane/PVC solvents, continuously releasing formaldehyde (3-15 years slow release period).",
+                "material-feature-5-2": "Breathable bonding. Latex backing has millions of micropores, breathable and moisture-proof (humidity regulation ability 8 times stronger than glue), while glue layer is completely sealed, easy to cause floor mold (especially floor heating environment).",
+                "material-feature-5-3": "Stronger with use. Slight softening penetrates fibers, forming permanent bonding (peeling strength still >3N/cm after 5 years), while chemical glue becomes brittle and powdery, producing 'creaking' sounds after 2 years.",
+                "material-feature-5-4": "Natural and environmentally friendly. Latex backing can be composted and degraded after disposal (180 days decomposition), can be naturally degraded by microorganisms, while glue carpets belong to hazardous waste (containing non-degradable polymers).",
+                "material-feature-5-5": "Spending 30% more budget on natural latex backing saves 10 years of health risks + maintenance costs! Natural latex releases no harmful gases, is a breathable bonding method, is the safest, healthiest, zero pollution, zero emission healthy material, while inferior glue releases ethylene glycol ether that damages the nervous system (banned by EU), and glue residue when replacing carpets will corrode floors (solid wood floor repair cost ¥800+/㎡), causing huge health problems and economic losses.",
+                "explore-series": "Explore Series",
+                "learn-materials": "Learn Materials",
+                "learn-philosophy": "Learn Philosophy",
+                
+                // 产品系列
+                "products-title": "Product Series",
+                "products-subtitle": "Explore our artworks that communicate with nature",
+                "product-category-1": "Yuanjue Series",
+                "product-title-1": "Sisal Small Twill",
+                "product-category-2": "Yuanjue Thick Series",
+                "product-title-2": "Sisal Large Twill",
+                "product-category-3": "Dan Niao Series",
+                "product-title-3": "Sisal Herringbone",
+                "product-category-4": "Shan Jun Series",
+                "product-title-4": "Sisal Tiger Eye",
+                
+                // 品牌理念
+                "philosophy-title": "Marvel Carpet",
+                "philosophy-subtitle": "Product Philosophy",
+                "philosophy-desc": "Embrace and listen to the breath of plants, let carpets enter our lives. We are committed to creating sisal carpets that combine performance, practicality and aesthetics, using natural products without adding any chemicals. Bring a wonderful experience to every product user.",
+                "our-story": "Our Story",
+                
+                // 系列页面
+                "series-title": "Carpet Series",
+                "series-subtitle": "Explore our carefully designed carpet series",
+                "filter-all": "All Series",
+                "filter-sisal": "Sisal Series",
+                "filter-wool": "Wool Series",
+                "filter-jute": "Jute Series",
+                "filter-stain": "Stain-Resistant",
+                "series-category-1": "Fengxi Series",
+                "series-title-1": "Sisal Large Twill",
+                "series-category-2": "New Zealand Wool",
+                "series-title-2": "Wool-Sisal Large Twill",
+                "series-category-3": "New Zealand Wool",
+                "series-title-3": "Wool-Sisal Tiger Eye",
+                "series-category-4": "Machine Woven Jute",
+                "series-title-4": "Jute Small Twill",
+                "series-category-5": "Stain-Resistant Upgrade",
+                "series-title-5": "Sisal Small Twill",
+                "series-category-6": "Stain-Resistant Upgrade",
+                "series-title-6": "Sisal Small Twill",
+                "series-category-7": "Stain-Resistant Upgrade",
+                "series-title-7": "Sisal Herringbone",
+                "series-category-8": "Stain-Resistant Upgrade",
+                "series-title-8": "Sisal Tiger Eye",
+                
+                // 品牌理念页面
+                "brand-philosophy-title": "Brand Philosophy",
+                "brand-philosophy-subtitle": "Feel the perfect fusion of nature and art",
+                "brand-philosophy-desc": "Marvel Carpet originates from reverence for nature and pursuit of art. We believe every carpet should tell a story about nature's gifts and human craftsmanship. Our philosophy is \"Bring Nature into Life\", through carpets as a medium, bringing nature's tranquility, warmth and beauty into your home.",
+                "philosophy-item-1": "Nature-Based",
+                "philosophy-item-desc-1": "Select natural materials, respect natural cycles, adhere to sustainable development",
+                "philosophy-item-2": "Artisan Craftsmanship",
+                "philosophy-item-desc-2": "Inherit traditional craftsmanship, each piece embodies artisans' dedication and wisdom",
+                "philosophy-item-3": "Artistic Expression",
+                "philosophy-item-desc-3": "Transform natural beauty into artistic language, create unique carpet art",
+                "quote-text": "\"Carpets are not just warmth underfoot, but a bridge connecting people and nature. Every fiber carries the breath of the earth, every weave is a conversation with nature.\"",
+                "quote-author": "— Founder of Marvel Carpet",
+                
+                // 材料介绍
+                "materials-title": "Materials",
+                "materials-subtitle": "Selected natural materials, feel the natural texture",
+                "material-title-1": "Sisal",
+                "material-desc-1": "Sisal is a natural hard fiber, native to Mexico, now widely cultivated in tropical regions. Sisal fiber is tough and wear-resistant, with natural moisture-proof and moth-proof properties, making it an ideal material for carpets.",
+                "material-feature-1-1": "100% natural plant fiber",
+                "material-feature-1-2": "Excellent wear resistance and durability",
+                "material-feature-1-3": "Natural moisture and moth proof",
+                "material-feature-1-4": "Eco-friendly and biodegradable",
+                "material-feature-1-5": "Unique natural texture",
+                "material-title-2": "New Zealand Wool",
+                "material-desc-2": "We select high-quality New Zealand wool with long and soft fibers, excellent warmth and resilience. New Zealand wool is world-renowned for its purity, softness and durability.",
+                "material-feature-2-1": "Natural warmth, warm in winter and cool in summer",
+                "material-feature-2-2": "Excellent moisture absorption and wicking",
+                "material-feature-2-3": "Naturally flame retardant, safe and reliable",
+                "material-feature-2-4": "Stain resistant and easy to clean",
+                "material-feature-2-5": "Soft and comfortable, excellent touch",
+                "material-title-3": "Jute",
+                "material-desc-3": "Jute is a fast-growing natural plant fiber with excellent strength and durability. Jute fiber is environmentally friendly and biodegradable, making it an ideal choice for sustainable homes.",
+                "material-feature-3-1": "High strength, good durability",
+                "material-feature-3-2": "Natural antibacterial and mildew proof",
+                "material-feature-3-3": "Moisture absorbent and breathable, regulates humidity",
+                "material-feature-3-4": "100% biodegradable",
+                "material-feature-3-5": "Unique natural color",
+                "material-title-4": "Stain-Resistant Technology",
+                "material-desc-4": "Our stain-resistant series uses advanced technology to treat carpets, giving them excellent stain-resistant properties while maintaining the characteristics of natural materials. Special treatment forms a protective layer on the carpet surface, effectively preventing stains from penetrating.",
+                "material-feature-4-1": "Special stain-resistant treatment technology",
+                "material-feature-4-2": "Effectively prevents liquid penetration",
+                "material-feature-4-3": "Easy to clean and maintain",
+                "material-feature-4-4": "Maintains natural material characteristics",
+                "material-feature-4-5": "Extends carpet life",
+                
+                // 店铺页面
+                "stores-title": "Physical Stores",
+                "stores-subtitle": "Experience in person, feel the natural texture",
+                "store-hangzhou": "Hangzhou Flagship Store",
+                "store-shanghai": "Shanghai Concept Store",
+                "store-hours": "Daily 10:00 - 22:00",
+                "navigate": "Get Directions",
+                "store-services": "Store Experience Services",
+                "service-1": "Space Planning",
+                "service-desc-1": "Professional designers provide space matching advice",
+                "service-2": "Custom Service",
+                "service-desc-2": "Customize size, color and pattern according to needs",
+                "service-3": "Delivery & Installation",
+                "service-desc-3": "Professional team for home delivery and installation",
+                "service-4": "Maintenance Guidance",
+                "service-desc-4": "Professional carpet maintenance guidance service",
+                
+                // 社会责任
+                "responsibility-title": "Corporate Social Responsibility",
+                "responsibility-desc-1": "The mission of Marvel Carpet is \"Green Breath, Healthy Integration\". We always insist on being a brand with warmth. To achieve this mission, we deeply realize that we must have social responsibility and foresight, and shoulder the responsibility as a leading brand of Chinese trendy carpets.",
+                "responsibility-desc-2": "We actively fulfill corporate social responsibilities, invest resources in rural revitalization, environment, supply chain, women's care and employee welfare, promote product innovation, technology upgrading and environmental protection, and create value for consumers, industry and society.",
+                "responsibility-actions": "Our Actions",
+                "action-1": "Environmental Protection",
+                "action-desc-1": "Use sustainable materials to reduce carbon emissions in production",
+                "action-2": "Community Support",
+                "action-desc-2": "Support rural artisans, inherit traditional weaving skills",
+                "action-3": "Fair Trade",
+                "action-desc-3": "Ensure supply chain transparency and protect the rights of raw material producers",
+                "founder-subtitle": "Founder's Message",
+                "founder-signature": "TASIBEL Founder/CEO Wu Jing",
+                "founder-quote": "Marvel Carpet was founded in 2025, originating from a love for carpet art. We believe carpets should integrate into daily life, bringing joy and inspiration to everyone.",
+                "founder-quote-2": "#",
+                "founder-quote-3": "#",
+                "founder-title": "Founder of Marvel Carpet",
+                "our-actions": "Our Actions",
+                
+                // 联系我们
+                "contact-title": "Contact Us",
+                "contact-address": "Store Address",
+                "contact-phone": "Contact Phone",
+                "contact-email": "Email",
+                "form-name": "Name",
+                "form-email": "Email",
+                "form-phone": "Phone",
+                "form-message": "Message",
+                "form-submit": "Send Message",
+                
+                // 页脚
+                "footer-about": "About Marvel Carpet",
+                "footer-about-desc": "We are a carpet flagship store focused on establishing communication with nature and creating comfortable living, committed to providing customers with a high-quality natural environment.",
+                "footer-links": "Quick Links",
+                "footer-home": "Home",
+                "footer-series": "Series",
+                "footer-philosophy": "Philosophy",
+                "footer-materials": "Materials",
+                "footer-stores": "Stores",
+                "footer-service": "Customer Service",
+                "footer-guide": "Shopping Guide",
+                "footer-delivery": "Delivery Policy",
+                "footer-return": "Return Policy",
+                "footer-faq": "FAQ",
+                "footer-privacy": "Privacy Policy",
+                "footer-newsletter": "Newsletter",
+                "footer-newsletter-desc": "Subscribe to our emails for new releases and exclusive offers",
+                "footer-email-placeholder": "Your Email Address",
+                "footer-qq-email": "QQ Email: 10086@163.com",
+                "footer-business": "Business Cooperation:",
+                "footer-rights": "All Rights Reserved",
+                
+                // Footer main content
+                "footer-main-title": "Every carpet, every yarn, whether perfect or not, just enjoy this moment of tranquility",
+                "footer-desc-1": "From the customer's perspective, we continuously improve, optimize, iterate precisely, and innovate",
+                "footer-desc-2": "Our R&D capabilities do not lag behind demand, but provide forward-looking market insights",
+                "footer-desc-3": "In the field of sisal carpets, we have always adhered to the concept of green safety and sustainable development",
+                "footer-desc-4": "In autumn 2024, we have 35 new products on the market, entering thousands of households",
+                "footer-bottom-1": "Every carpet is a perfect fusion of craftsmanship and creativity",
+                "footer-bottom-2": "The natural toughness of sisal complements our continuous innovation capabilities"
+            }
+        };
+
+        // 页面导航功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 强制页面刷新后滚动到顶部
+            window.scrollTo(0, 0);
+            document.documentElement.scrollTop = 0;
+            document.body.scrollTop = 0;
+            
+            // 设置初始语言
+            let currentLang = 'zh';
+            const langBtn = document.querySelector('.lang-btn .current-lang');
+            
+            // 获取所有导航链接
+            const navLinks = document.querySelectorAll('.header-nav a');
+            
+            // 获取所有页面部分
+            const pageSections = document.querySelectorAll('.page-section');
+            
+            // 默认显示首页
+            document.getElementById('home').style.display = 'block';
+            
+            // 为导航链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 获取目标页面ID
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    // 隐藏所有页面
+                    pageSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+        
+
+                    
+                    // 显示目标页面
+                    document.getElementById(targetId).style.display = 'block';
+                    
+                    // 滚动到页面顶部
+                    window.scrollTo(0, 0);
+                    
+                    // 更新活动链接
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // 走马灯切换按钮功能
+            const leftArrow = document.querySelector('.carousel-arrow-left');
+            const rightArrow = document.querySelector('.carousel-arrow-right');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            let currentSlide = 0;
+            const slideCount = slides.length;
+
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                slides[index].classList.add('active');
+                indicators[index].classList.add('active');
+                currentSlide = index;
+            }
+        
+            leftArrow.addEventListener('click', function() {
+                currentSlide = (currentSlide - 1 + slideCount) % slideCount;
+                showSlide(currentSlide);
+            });
+        
+            rightArrow.addEventListener('click', function() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                showSlide(currentSlide);
+            });
+            
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % slideCount;
+                showSlide(currentSlide);
+            }
+            
+            // 添加指示器点击事件
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => showSlide(index));
+            });
+            
+            // 自动轮播
+            setInterval(nextSlide, 5000);
+            
+            // 只添加链接跳转功能（不影响其他代码）
+        document.querySelectorAll('.carousel .btn').forEach(link => {
+            link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            
+            // 隐藏所有页面
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // 显示目标页面
+            document.getElementById(targetId).style.display = 'block';
+
+            // 滚动到页面顶部
+            window.scrollTo(0, 0);
+
+            // 更新导航栏活动链接
+            document.querySelectorAll('.header-nav a').forEach(navLink => {
+                navLink.classList.remove('active');
+                if(navLink.getAttribute('href') === `#${targetId}`) {
+                    navLink.classList.add('active');
+                }
+            });
+
+            // 注释掉自动滚动代码，避免页面刷新时意外触发滚动
+            // 特殊处理"认识我们"链接 - 滚动到产品介绍区域
+            // if(this.id === 'about-us-link') {
+            //     setTimeout(() => {
+            //         const aboutSection = document.querySelector('.section-container:first-of-type');
+            //         if(aboutSection) {
+            //             aboutSection.scrollIntoView({ behavior: 'smooth' });
+            //         }
+            //     }, 100);
+            // }
+
+            // if(this.textContent.trim() === '认识我们') {
+            //     setTimeout(() => {
+            //         const productGrid = document.getElementById('product-series-grid');
+            //         if(productGrid) {
+            //             productGrid.scrollIntoView({ 
+            //                 behavior: 'smooth',
+            //                 block: 'start'
+            //             });
+            //         }
+            //     }, 500);
+            //     return;
+            // }
+                });
+            });
+
+            // 导航栏滚动效果
+            window.addEventListener('scroll', () => {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // 产品卡片滚动动画
+            function animateOnScroll() {
+                const productCards = document.querySelectorAll('.product-card');
+                
+                productCards.forEach(card => {
+                    const cardTop = card.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (cardTop < windowHeight * 1.5) {
+                        card.classList.add('animated');
+                    }
+                });
+            }
+        
+            // 延迟初始检查，确保页面先滚动到顶部
+            setTimeout(() => {
+                animateOnScroll();
+            }, 600);
+            
+            // 滚动时检查
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // 初始化显示第一张幻灯片
+            showSlide(0);
+            
+            // 语言切换功能
+            function updateLanguage(lang) {
+                currentLang = lang;
+                
+                // 更新语言按钮文本
+                langBtn.textContent = lang === 'zh' ? '中文' : 'English';
+                
+                // 更新语言选项状态
+                document.querySelectorAll('.lang-option').forEach(option => {
+                    option.classList.remove('active');
+                    if(option.getAttribute('data-lang') === lang) {
+                        option.classList.add('active');
+                    }
+                });
+                
+                // 更新所有带有data-i18n属性的元素
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if(translations[lang][key]) {
+                        if(element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            element.placeholder = translations[lang][key];
+                        } else {
+                            element.innerHTML = translations[lang][key];
+                        }
+                    }
+                });
+                
+                // 更新占位符文本
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                    const key = element.getAttribute('data-i18n-placeholder');
+                    if(translations[lang][key]) {
+                        element.placeholder = translations[lang][key];
+                    }
+                });
+                
+                // 更新图片路径
+                document.querySelectorAll('img[src]').forEach(img => {
+                    const currentSrc = img.src;
+                    const fileName = currentSrc.split('/').pop();
+                    
+                    // 保存原始图片路径（如果还没有保存的话）
+                    if (!img.dataset.originalSrc) {
+                        img.dataset.originalSrc = currentSrc;
+                    }
+                    
+                    // 如果是中文图片，尝试切换到英文
+                    if(lang === 'en') {
+                        // 检查是否是中文图片文件名
+                        if(/[\u4e00-\u9fa5]/.test(fileName)) {
+                            // 创建英文版本的文件名映射
+                            const imageMap = {
+                                '主图1.jpg': 'main1_en.jpg',
+                                '主图2.jpg': 'main2_en.jpg', 
+                                '主图3.jpg': 'main3_en.jpg',
+                                '主图4.jpg': 'main4_en.jpg',
+                                '主图5.jpg': 'main5_en.jpg',
+                                '主图6.JPG': 'main6_en.jpg',
+                                '二维码.png': 'qrcode_en.png'
+                            };
+                            
+                            if(imageMap[fileName]) {
+                                const newSrc = currentSrc.replace(fileName, imageMap[fileName]);
+                                // 检查英文图片是否存在
+                                const testImg = new Image();
+                                testImg.onload = function() {
+                                    img.src = newSrc;
+                                };
+                                testImg.onerror = function() {
+                                    // 如果英文图片不存在，保持原图片
+                                    console.log('English image not found:', newSrc, 'keeping original');
+                                };
+                                testImg.src = newSrc;
+                            }
+                        }
+                    } else {
+                        // 切换回中文时，使用保存的原始路径
+                        if (img.dataset.originalSrc) {
+                            img.src = img.dataset.originalSrc;
+                        }
+                    }
+                });
+            }
+            
+            // 语言切换事件
+            document.querySelectorAll('.lang-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    if(lang !== currentLang) {
+                        updateLanguage(lang);
+                    }
+                });
+            });
+
+            // 专为"了解我们的故事"按钮添加的跳转逻辑
+document.querySelector('.philosophy .btn[href="#contact"]').addEventListener('click', function(e) {
+    e.preventDefault();
+    
+    // 隐藏所有页面
+    document.querySelectorAll('.page-section').forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    // 显示联系我们页面
+    document.getElementById('contact').style.display = 'block';
+    
+    // 滚动到顶部
+    window.scrollTo(0, 0);
+    
+    // 更新导航栏活动状态
+    document.querySelectorAll('.header-nav a').forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href') === '#contact') {
+            link.classList.add('active');
+        }
+    });
+});
+            
+            // 设置初始语言
+            updateLanguage(currentLang);
+
+            // 产品筛选功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.products-grid .product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 切换按钮激活状态
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                
+                    // 获取当前筛选类别
+                    const category = this.getAttribute('data-i18n').replace('filter-', '');
+                
+                    // 显示对应类别产品
+                    productCards.forEach(card => {
+                        if (card.getAttribute('data-category') === category) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        
+        // 注释：已删除默认显示剑麻系列的代码，避免与首页产品卡片的类别映射冲突
+
+// 详情数据示例（实际可根据需要扩展）   
+const productDetails = [
+    {
+        title: "剑麻 MV 1-1",
+        price: "150$",
+        slogan: "首款纯天然植物材质制成的地毯",
+        supportInfo: "支持现货尺寸以及定制",
+        colors: {
+            '米卡其': {
+                images: [
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色1）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色1）",
+                    "无化学背衬（颜色1）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色1）",
+                title: "剑麻 MV 1-1（颜色1）",
+                price: "150$（颜色1）",
+                supportInfo: "支持现货尺寸以及定制（颜色1）",
+                material: "100%天然植物纤维（颜色1）",
+                weight: "约2.5kg/㎡（颜色1）",
+                thickness: "约2.5kg/㎡（颜色1）",
+                weaving: "手工/机织可选（颜色1）",
+                backing: "天然乳胶/无胶（颜色1）"
+            },
+            '浅驼色': {
+                images: [
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色2）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色2）",
+                    "无化学背衬（颜色2）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色2）",
+                title: "剑麻 MV 1-1（颜色2）",
+                price: "150$（颜色2）",
+                supportInfo: "支持现货尺寸以及定制（颜色2）",
+                material: "100%天然植物纤维（颜色2）",
+                weight: "约2.5kg/㎡（颜色2）",
+                thickness: "约2.5kg/㎡（颜色2）",
+                weaving: "手工/机织可选（颜色2）",
+                backing: "天然乳胶/无胶（颜色2）"
+            },
+            '浅驼色（杂色）': {
+                images: [
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色3）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色3）",
+                    "无化学背衬（颜色3）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色3）",
+                title: "剑麻 MV 1-1（颜色3）",
+                price: "150$（颜色3）",
+                supportInfo: "支持现货尺寸以及定制（颜色3）",
+                material: "100%天然植物纤维（颜色3）",
+                weight: "约2.5kg/㎡（颜色3）",
+                thickness: "约2.5kg/㎡（颜色3）",
+                weaving: "手工/机织可选（颜色3）",
+                backing: "天然乳胶/无胶（颜色3）"
+            },
+            '深驼色': {
+                images: [
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色4）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色4）",
+                    "无化学背衬（颜色4）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色4）",
+                title: "剑麻 MV 1-1（颜色4）",
+                price: "150$（颜色4）",
+                supportInfo: "支持现货尺寸以及定制（颜色4）",
+                material: "100%天然植物纤维（颜色4）",
+                weight: "约2.5kg/㎡（颜色4）",
+                thickness: "约2.5kg/㎡（颜色4）",
+                weaving: "手工/机织可选（颜色4）",
+                backing: "天然乳胶/无胶（颜色4）"
+            },
+            '浅咖色': {
+                images: [
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色5）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色5）",
+                    "无化学背衬（颜色5）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色5）",
+                title: "剑麻 MV 1-1（颜色5）",
+                price: "150$（颜色5）",
+                supportInfo: "支持现货尺寸以及定制（颜色5）",
+                material: "100%天然植物纤维（颜色5）",
+                weight: "约2.5kg/㎡（颜色5）",
+                thickness: "约2.5kg/㎡（颜色5）",
+                weaving: "手工/机织可选（颜色5）",
+                backing: "天然乳胶/无胶（颜色5）"
+            },
+            '深咖色': {
+                images: [
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG",
+                    "./img/工厂编制.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色6）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色6）",
+                    "无化学背衬（颜色6）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色6）",
+                title: "剑麻 MV 1-1（颜色6）",
+                price: "150$（颜色6）",
+                supportInfo: "支持现货尺寸以及定制（颜色6）",
+                material: "100%天然植物纤维（颜色6）",
+                weight: "约2.5kg/㎡（颜色6）",
+                thickness: "约2.5kg/㎡（颜色6）",
+                weaving: "手工/机织可选（颜色6）",
+                backing: "天然乳胶/无胶（颜色6）"
+            },
+            '黑金色': {
+                images: [
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG",
+                    "./img/抗污介绍.JPG"
+                ],
+                desc: [
+                    "无化学背衬：底部为天然胶乳乳胶制成，不含任何人工合成化学胶水（颜色7）",
+                    "纯天然植物纤维制作，坚持可循环持续发展理念（颜色7）",
+                    "无化学背衬（颜色7）"
+                ],
+                slogan: "首款纯天然植物材质制成的地毯（颜色7）",
+                title: "剑麻 MV 1-1（颜色7）",
+                price: "150$（颜色7）",
+                supportInfo: "支持现货尺寸以及定制（颜色7）",
+                material: "100%天然植物纤维（颜色7）",
+                weight: "约2.5kg/㎡（颜色7）",
+                thickness: "约2.5kg/㎡（颜色7）",
+                weaving: "手工/机织可选（颜色7）",
+                backing: "天然乳胶/无胶（颜色7）"
+            }
+        }
+    }
+    // 其他产品...
+];
+
+// 首页产品系列点击跳转到系列详情
+document.querySelectorAll('.shou_products-grid .product-card').forEach((card, idx) => {
+    card.addEventListener('click', function () {
+        // 切换到系列页面
+        document.querySelectorAll('.page-section').forEach(section => section.style.display = 'none');
+        document.getElementById('series').style.display = 'block';
+        window.scrollTo(0, 0);
+
+        // 注释：已删除默认筛选剑麻系列的代码，避免与新的类别映射逻辑冲突
+
+        // 注释：已删除直接触发系列产品卡片点击的代码，避免直接跳转到产品详情
+    });
+});
+
+// 监听系列产品卡片点击
+document.querySelectorAll('#series .product-card').forEach((card, idx) => {
+    card.addEventListener('click', function() {
+        // 隐藏产品列表
+        document.querySelector('#series .products-grid').style.display = 'none';
+        document.querySelector('#series .products-header').style.display = 'none';
+
+        // 构建详情HTML
+        const detail = productDetails[idx] || productDetails[0];
+        const colorList = [
+            {img: './img/抗污介绍.JPG', name: '米卡其'},
+            {img: './img/工厂编制.JPG', name: '浅驼色'},
+            {img: './img/抗污介绍.JPG', name: '浅驼色（杂色）'},
+            {img: './img/工厂编制.JPG', name: '深驼色'},
+            {img: './img/抗污介绍.JPG', name: '浅咖色'},
+            {img: './img/工厂编制.JPG', name: '深咖色'},
+            {img: './img/抗污介绍.JPG', name: '黑金色'}
+        ];
+        
+        // 默认选择第一个颜色
+        let currentColor = colorList[0].name;
+        let currentColorData = detail.colors[currentColor];
+        
+        // 生成缩略图HTML - 正方形规格
+        let thumbs = currentColorData.images.map((img, i) =>
+            `<div class="thumb-item" data-idx="${i}" style="margin-bottom:10px;cursor:pointer;border-radius:6px;overflow:hidden;border:2px solid ${i===3?'#8a6d3b':'#eee'};width:70px;height:70px;">
+                <img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>`
+        ).join('');
+
+        // 生成颜色选择点
+        let colorDots = colorList.map((c, i) =>
+            `<div class="color-dot${i===0?' active':''}" data-img="${c.img}" data-color="${c.name}" title="${c.name}" style="width:28px;height:28px;border-radius:50%;border:2px solid ${i===0?'#8a6d3b':'#ccc'};cursor:pointer;background:url('${c.img}') center/cover;"></div>`
+        ).join('');
+
+        // 生成描述列表
+        let descs = currentColorData.desc.map(d =>
+            `<div style="margin:4px 0;padding:4px 6px;border:1px solid #eee;border-radius:4px;display:flex;align-items:center;font-size:11px;line-height:1.3;">
+                <img src="./img/二维码.png" style="width:30px;height:30px;margin-right:8px;object-fit:contain;display:block;">
+                <div style="flex:1;">${d}</div>
+            </div>`
+        ).join('');
+
+        // 构建完整模态框HTML
+        document.getElementById('product-detail-modal').innerHTML = `
+        <div style="position:relative;display:flex;gap:16px;align-items:flex-start;max-width:1230px;margin:30px auto 0;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.06);padding:40px 0 0 20px;height:600px;overflow:hidden;">
+            <!-- 导航区域 -->
+            <div style="position:absolute;top:16px;left:46px;display:flex;align-items:center;gap:8px;z-index:10;">
+                <div id="detail-back-btn" style="font-size:19px;cursor:pointer;color:#000;transition:color 0.3s;white-space:nowrap;">返回</div>
+            </div>
+
+            <!-- 左侧缩略图区域 - 修改后的样式 -->
+            <div style="width:90px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;">
+                <!-- 上按钮 -->
+                <button id="thumbs-up-btn" style="border:none;background:none;cursor:pointer;width:24px;height:24px;display:flex;align-items:center;justify-content:center;position:relative;color:#8a6d3b;font-size:14px;transition:color 0.3s ease;">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+
+                <!-- 修改后的缩略图容器 -->
+                <div id="detail-thumbs-container" style="height:calc(100% - 80px);width:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;">
+                    <div id="detail-thumbs" style="position:absolute;left:60%;transform:translateX(-50%);transition:transform 0.5s ease;width:100%;height:100%;">
+                        ${thumbs}
+                    </div>
+                </div>
+
+                <!-- 下按钮 -->
+                <button id="thumbs-down-btn" style="border:none;background:none;cursor:pointer;width:24px;height:24px;display:flex;align-items:center;justify-content:center;position:relative;color:#8a6d3b;font-size:14px;transition:color 0.3s ease;">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+
+            <!-- 中部主图区域 -->
+            <div style="flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-left:10px;">
+                <img id="detail-main-img" src="${currentColorData.images[3]}" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;">
+                <div id="detail-color-name" style="font-size:12px;color:#888;margin-top:8px;">${currentColor}</div>
+            </div>
+
+            <!-- 右侧信息区域 -->
+            <div style="width:300px;height:100%;padding:0 8px;overflow-y:auto;">
+                <div id="detail-title" style="font-size:22px;font-weight:bold;margin-bottom:6px;">${currentColorData.title}</div>
+                <div id="detail-support-info" style="margin-bottom:6px;color:#666;font-size:13px;">${currentColorData.supportInfo}</div>
+                <div id="detail-price" style="font-size:18px;color:#8a6d3b;margin-bottom:10px;">地毯起价：${currentColorData.price}</div>
+                <div style="margin-bottom:14px;">
+                    <div style="font-size:13px;color:#555;margin-bottom:6px;">颜色选择：</div>
+                    <div class="carpet-color-picker" style="display:flex;flex-wrap:wrap;gap:8px;margin-right:-8px;">${colorDots}</div>
+                </div>
+                <div id="detail-slogan" style="margin-bottom:10px;color:#888;font-size:13px;">宣传语句：${currentColorData.slogan}</div>
+                <div id="detail-material" style="margin-bottom:6px;font-size:13px;">材质：${currentColorData.material}</div>
+                <div id="detail-weight" style="margin-bottom:6px;font-size:13px;">克重：${currentColorData.weight}</div>
+                <div id="detail-thickness" style="margin-bottom:6px;font-size:13px;">厚度：${currentColorData.thickness}</div>
+                <div id="detail-weaving" style="margin-bottom:6px;font-size:13px;">编织：${currentColorData.weaving}</div>
+                <div id="detail-backing" style="margin-bottom:6px;font-size:13px;">底背：${currentColorData.backing}</div>
+                <div style="margin-bottom:6px;font-size:13px;position:relative;display:inline-block;">
+                    <span class="standard-text">标准：GB18401</span>
+                    <img src="./img/二维码.png" class="standard-qrcode" style="position:absolute;left:100px;bottom:0;margin-left:20px;width:80px;height:80px;border-radius:2px;opacity:0;transform:translateX(10px);transition:all 0.5s ease;pointer-events:none;z-index:10;">
+                </div>
+                <div id="detail-descriptions">${descs}</div>
+            </div>
+        </div>`;
+        
+        // 显示模态框
+        document.getElementById('product-detail-modal').style.display = 'block';
+
+        // 添加二维码悬停效果
+        const standardText = document.querySelector('.standard-text');
+        const standardQrcode = document.querySelector('.standard-qrcode');
+
+        if (standardText && standardQrcode) {
+            standardText.addEventListener('mouseenter', function() {
+                standardQrcode.style.width = '90px';
+                standardQrcode.style.height = '90px';
+                standardQrcode.style.opacity = '1';
+                standardQrcode.style.transform = 'translateX(0)';
+                standardQrcode.style.left = 'calc(100% + 30px)';
+            });
+        
+            standardText.addEventListener('mouseleave', function() {
+                standardQrcode.style.opacity = '0';
+                standardQrcode.style.transform = 'translateX(20px)';
+            });
+        }
+
+        standardText.addEventListener('mouseenter', function() {
+            // 检查容器宽度是否足够
+            const container = this.closest('[style*="width:20%"]');
+            const containerRect = container.getBoundingClientRect();
+            const textRect = this.getBoundingClientRect();
+            
+            // 计算可用空间（考虑新的20px margin-left和60px大小）
+            const availableSpace = containerRect.right - textRect.right - 20;
+            
+            if (availableSpace < 60) {
+                const newSize = Math.min(60, availableSpace);
+                standardQrcode.style.width = `${newSize}px`;
+                standardQrcode.style.height = `${newSize}px`;
+            } else {
+                standardQrcode.style.width = '60px';
+                standardQrcode.style.height = '60px';
+            }
+            
+            standardQrcode.style.opacity = '1';
+            standardQrcode.style.transform = 'translateX(0)';
+        });
+
+        standardText.addEventListener('mouseleave', function() {
+            // 隐藏二维码
+            standardQrcode.style.opacity = '0';
+            standardQrcode.style.transform = 'translateX(10px)';
+        });
+
+        // 返回按钮功能
+        const backBtn = document.getElementById('detail-back-btn');
+        backBtn.onmouseenter = function() { this.style.color = '#8a6d3b'; };
+        backBtn.onmouseleave = function() { this.style.color = '#000'; };
+        backBtn.onclick = function() {
+            document.getElementById('product-detail-modal').style.display = 'none';
+            document.querySelector('#series .products-grid').style.display = 'grid';
+            document.querySelector('#series .products-header').style.display = 'flex';
+        };
+
+        // 缩略图功能
+        const thumbsElement = document.getElementById('detail-thumbs');
+        const thumbsArr = Array.from(document.querySelectorAll('#detail-thumbs .thumb-item'));
+        let currentPosition = 0;
+        const itemHeight = 70 + 10; // 70px图片高度 + 10px margin-bottom
+        
+        // 动态计算可见项目数量
+        function calculateVisibleItems() {
+            const container = document.getElementById('detail-thumbs-container');
+            const containerHeight = container.offsetHeight;
+            return Math.floor(containerHeight / itemHeight);
+        }
+        
+        const visibleItems = calculateVisibleItems();
+        
+        thumbsArr[3].style.borderColor = '#8a6d3b';
+        
+        // 添加按钮悬停效果
+        const upBtn = document.getElementById('thumbs-up-btn');
+        const downBtn = document.getElementById('thumbs-down-btn');
+        
+        upBtn.onmouseenter = function() { this.style.color = '#c19e6b'; };
+        upBtn.onmouseleave = function() { this.style.color = '#8a6d3b'; };
+        downBtn.onmouseenter = function() { this.style.color = '#c19e6b'; };
+        downBtn.onmouseleave = function() { this.style.color = '#8a6d3b'; };
+        
+        upBtn.onclick = function() {
+            if (currentPosition > 0) {
+                currentPosition--;
+                thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+            }
+        };
+        
+        downBtn.onclick = function() {
+            if (currentPosition < thumbsArr.length - visibleItems) {
+                currentPosition++;
+                thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+            }
+        };
+        
+        thumbsArr.forEach((item, i) => {
+            item.addEventListener('click', () => {
+                const currentColorData = detail.colors[currentColor];
+                document.getElementById('detail-main-img').src = currentColorData.images[i];
+                thumbsArr.forEach(t => t.style.borderColor = '#eee');
+                item.style.borderColor = '#8a6d3b';
+            });
+        });
+
+        // 颜色选择功能
+        document.querySelectorAll('.carpet-color-picker .color-dot').forEach((dot, i) => {
+            dot.addEventListener('click', function() {
+                const selectedColor = this.getAttribute('data-color');
+                currentColor = selectedColor;
+                const selectedColorData = detail.colors[selectedColor];
+                
+                // 更新主图
+                document.getElementById('detail-main-img').src = selectedColorData.images[3];
+                
+                // 更新颜色名称
+                document.getElementById('detail-color-name').textContent = selectedColor;
+                
+                // 更新缩略图
+                const thumbsContainer = document.getElementById('detail-thumbs');
+                const newThumbs = selectedColorData.images.map((img, idx) =>
+                    `<div class="thumb-item" data-idx="${idx}" style="margin-bottom:10px;cursor:pointer;border-radius:6px;overflow:hidden;border:2px solid ${idx===3?'#8a6d3b':'#eee'};width:70px;height:70px;">
+                        <img src="${img}" style="width:100%;height:100%;object-fit:cover;display:block;">
+                    </div>`
+                ).join('');
+                thumbsContainer.innerHTML = newThumbs;
+                
+                // 重置缩略图滚动位置
+                currentPosition = 0;
+                thumbsContainer.style.transform = 'translate(-50%, 0)';
+                
+                // 重新绑定缩略图点击事件
+                const newThumbsArr = Array.from(document.querySelectorAll('#detail-thumbs .thumb-item'));
+                newThumbsArr.forEach((item, idx) => {
+                    item.addEventListener('click', () => {
+                        document.getElementById('detail-main-img').src = selectedColorData.images[idx];
+                        newThumbsArr.forEach(t => t.style.borderColor = '#eee');
+                        item.style.borderColor = '#8a6d3b';
+                    });
+                });
+                
+                // 更新全局缩略图数组引用
+                thumbsArr.length = 0;
+                thumbsArr.push(...newThumbsArr);
+                
+                // 重新计算可见项目数量
+                const newVisibleItems = calculateVisibleItems();
+                
+                // 更新按钮事件处理器以使用新的可见项目数量
+                const newUpBtn = document.getElementById('thumbs-up-btn');
+                const newDownBtn = document.getElementById('thumbs-down-btn');
+                
+                // 重新绑定悬停效果
+                newUpBtn.onmouseenter = function() { this.style.color = '#c19e6b'; };
+                newUpBtn.onmouseleave = function() { this.style.color = '#8a6d3b'; };
+                newDownBtn.onmouseenter = function() { this.style.color = '#c19e6b'; };
+                newDownBtn.onmouseleave = function() { this.style.color = '#8a6d3b'; };
+                
+                newUpBtn.onclick = function() {
+                    if (currentPosition > 0) {
+                        currentPosition--;
+                        thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+                    }
+                };
+                
+                newDownBtn.onclick = function() {
+                    if (currentPosition < newThumbsArr.length - newVisibleItems) {
+                        currentPosition++;
+                        thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+                    }
+                };
+                
+                // 更新详情信息
+                document.getElementById('detail-title').innerHTML = selectedColorData.title;
+                document.getElementById('detail-support-info').innerHTML = selectedColorData.supportInfo;
+                document.getElementById('detail-price').innerHTML = `地毯起价：${selectedColorData.price}`;
+                document.getElementById('detail-slogan').innerHTML = `宣传语句：${selectedColorData.slogan}`;
+                document.getElementById('detail-material').innerHTML = `材质：${selectedColorData.material}`;
+                document.getElementById('detail-weight').innerHTML = `克重：${selectedColorData.weight}`;
+                document.getElementById('detail-thickness').innerHTML = `厚度：${selectedColorData.thickness}`;
+                document.getElementById('detail-weaving').innerHTML = `编织：${selectedColorData.weaving}`;
+                document.getElementById('detail-backing').innerHTML = `底背：${selectedColorData.backing}`;
+                
+                // 更新描述列表
+                const newDescs = selectedColorData.desc.map(d =>
+                    `<div style="margin:4px 0;padding:4px 6px;border:1px solid #eee;border-radius:4px;display:flex;align-items:center;font-size:11px;line-height:1.3;">
+                        <img src="./img/二维码.png" style="width:30px;height:30px;margin-right:8px;object-fit:contain;display:block;">
+                        <div style="flex:1;">${d}</div>
+                    </div>`
+                ).join('');
+                document.getElementById('detail-descriptions').innerHTML = newDescs;
+                
+                // 更新颜色选择器状态
+                document.querySelectorAll('.carpet-color-picker .color-dot').forEach(d => {
+                    d.classList.remove('active');
+                    d.style.borderColor = '#ccc';
+                });
+                this.classList.add('active');
+                this.style.borderColor = '#8a6d3b';
+            });
+        });
+
+                // 获取缩略图容器
+        const thumbsContainer = document.getElementById('detail-thumbs-container');
+            
+        // 添加鼠标滚轮事件监听
+        thumbsContainer.addEventListener('wheel', function(e) {
+            e.preventDefault(); // 阻止默认滚动行为
+            
+            // 计算滚动方向
+            const delta = Math.sign(e.deltaY); // 1向下，-1向上
+            
+            // 动态获取当前可见项目数量
+            const currentVisibleItems = calculateVisibleItems();
+            const currentThumbsCount = document.querySelectorAll('#detail-thumbs .thumb-item').length;
+            
+            if (delta > 0) {
+                // 向下滚动
+                if (currentPosition < currentThumbsCount - currentVisibleItems) {
+                    currentPosition++;
+                    thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+                }
+            } else {
+                // 向上滚动
+                if (currentPosition > 0) {
+                    currentPosition--;
+                    thumbsElement.style.transform = `translate(-50%, ${-currentPosition * itemHeight}px)`;
+                }
+            }
+
+        // 确保容器可以获取焦点（如果需要）
+        thumbsContainer.setAttribute('tabindex', '0');
+        thumbsContainer.style.outline = 'none';
+            });
+        });
+    });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有导航链接和页面部分
+            const navLinks = document.querySelectorAll('.header-nav a');
+            const pageSections = document.querySelectorAll('.page-section');
+
+            // 为导航链接添加点击事件
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href').substring(1);
+                    
+                    pageSections.forEach(section => {
+                        section.style.display = 'none';
+                    });
+                    
+                    document.getElementById(targetId).style.display = 'block';
+                    window.scrollTo(0, 0);
+                    
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 如果导航到系列页面，确保隐藏产品详情模态框
+                    if(targetId === 'series') {
+                        const modal = document.getElementById('product-detail-modal');
+                        if (modal) {
+                            modal.style.display = 'none';
+                        }
+                        // 确保产品网格可见
+                        document.querySelector('#series .products-grid').style.display = 'grid';
+                        document.querySelector('#series .products-header').style.display = 'flex';
+                    }
+                });
+            });
+
+        // 新增：页脚首页链接点击事件 (添加在2670行左右)
+        document.querySelector('footer a[href="#home"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // 隐藏所有页面
+            pageSections.forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // 显示首页
+            document.getElementById('home').style.display = 'block';
+            
+            // 滚动到页面顶部
+            window.scrollTo(0, 0);
+            
+            // 更新导航栏活动链接
+            document.querySelectorAll('.header-nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('.header-nav a[href="#home"]').classList.add('active');
+        });
+    });
+
+    // 统一页面跳转函数
+function navigateToPage(targetId, callback) {
+    // 隐藏所有页面
+    document.querySelectorAll('.page-section').forEach(section => {
+        section.style.display = 'none';
+    });
+    
+    // 显示目标页面
+    const targetPage = document.getElementById(targetId);
+    if(targetPage) {
+        targetPage.style.display = 'block';
+        
+        // 执行回调函数（用于特定页面的初始化）
+        if(typeof callback === 'function') {
+            callback();
+        }
+        
+        // 滚动到页面顶部
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+        
+        // 更新导航栏活动链接
+        document.querySelectorAll('.header-nav a').forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('href') === `#${targetId}`) {
+                link.classList.add('active');
+            }
+        });
+        
+        // 注释：已删除系列页面的默认筛选器选择，避免与首页产品卡片的类别映射冲突
+    }
+}
+
+// 为页脚导航链接添加点击事件（排除社交媒体链接）
+document.querySelectorAll('footer a[href^="#"]:not(.social-link)').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href').substring(1);
+        
+        // 特殊处理系列页面
+        if(targetId === 'series') {
+            navigateToPage(targetId, function() {
+                // 确保产品网格可见
+                document.querySelector('#series .products-grid').style.display = 'grid';
+                document.querySelector('#series .products-header').style.display = 'flex';
+                // 隐藏产品详情模态框（如果存在）
+                const modal = document.getElementById('product-detail-modal');
+                if (modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        } else {
+            navigateToPage(targetId);
+        }
+    });
+});
+
+// 为社交媒体链接添加点击事件处理
+document.querySelectorAll('footer .social-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+        e.preventDefault();
+        // 阻止默认行为，不进行任何页面跳转或滚动操作
+        // 这里可以添加打开社交媒体页面的逻辑
+        console.log('社交媒体链接被点击，但不影响页面滚动');
+    });
+});
+
+// 首页产品系列点击跳转到系列详情
+document.querySelectorAll('.shou_products-grid .product-card').forEach((card, idx) => {
+    card.addEventListener('click', function() {
+        console.log('=== 首页产品卡片点击事件开始 ===');
+        console.log('点击的卡片索引:', idx);
+        console.log('点击的元素:', this);
+        
+        const productCategory = this.querySelector('.product-category');
+        console.log('产品类别元素:', productCategory);
+        
+        if (productCategory) {
+            const categoryText = productCategory.textContent.trim();
+            console.log('产品类别文本:', categoryText);
+            
+            navigateToPage('series', function() {
+                console.log('navigateToPage回调函数执行');
+                
+                // 根据首页产品类别映射到对应的筛选器
+                let targetFilterIndex = 0; // 默认选择第一个筛选器
+                
+                // 建立首页产品类别与系列页面筛选器的映射关系
+                const categoryMapping = {
+                    '剑麻系列': 0,           // 对应 filter-sisal (剑麻系列)
+                    '羊毛系列': 1,           // 对应 filter-wool (剑麻抗污系列)
+                    '黄麻系列': 2,           // 对应 filter-jute (黄麻系列)
+                    '抗污系列': 3            // 对应 filter-stain (羊毛系列)
+                };
+                
+                console.log('类别映射:', categoryMapping);
+                
+                if (categoryMapping.hasOwnProperty(categoryText)) {
+                    targetFilterIndex = categoryMapping[categoryText];
+                    console.log('找到匹配的类别，目标筛选器索引:', targetFilterIndex);
+                } else {
+                    console.log('未找到匹配的类别，使用默认索引:', targetFilterIndex);
+                }
+                
+                // 点击对应的筛选按钮
+                const filterBtns = document.querySelectorAll('.filter-btn');
+                console.log('找到的筛选按钮数量:', filterBtns.length);
+                
+                if (filterBtns[targetFilterIndex]) {
+                    console.log('点击筛选按钮:', filterBtns[targetFilterIndex]);
+                    filterBtns[targetFilterIndex].click();
+                } else {
+                    console.log('未找到目标筛选按钮');
+                }
+                
+                // 隐藏详情模态框（如果存在）
+                const modal = document.getElementById('product-detail-modal');
+                if (modal) {
+                    modal.style.display = 'none';
+                    console.log('隐藏产品详情模态框');
+                }
+                
+                // 确保产品网格和头部可见
+                document.querySelector('#series .products-grid').style.display = 'grid';
+                document.querySelector('#series .products-header').style.display = 'flex';
+                console.log('确保产品网格和头部可见');
+                
+                console.log('=== 首页产品卡片点击事件结束 ===');
+            });
+        } else {
+            console.error('未找到产品类别元素');
+        }
+    });
+});
+
+// 注释：导航链接点击事件已在DOMContentLoaded事件监听器中处理
+    </script>
+</body>
+</html>
